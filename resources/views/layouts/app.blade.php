@@ -7,6 +7,19 @@
 
     <title>@yield('title', 'Informasi & Pengumuman Sekolah') | SMKN 1 CIOMAS</title>
     <meta name="description" content="@yield('meta_description', 'Website resmi informasi, pengumuman penting, jadwal kegiatan, berita, dan prestasi siswa SMKN 1 Ciomas.')">
+    <script>
+        (() => {
+            try {
+                const savedTheme = localStorage.getItem('schoolnotice-theme');
+                const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+                if (savedTheme === 'dark' || (!savedTheme && prefersDark)) {
+                    document.documentElement.classList.add('dark');
+                }
+            } catch (error) {
+                document.documentElement.classList.remove('dark');
+            }
+        })();
+    </script>
 
     <!-- Favicon -->
     <link rel="icon" type="image/png" href="{{ asset('images/logoskanic2.png') }}">
@@ -20,7 +33,7 @@
     @vite(['resources/css/app.css', 'resources/js/app.js'])
     @stack('styles')
 </head>
-<body class="bg-slate-50 text-slate-800 font-sans antialiased selection:bg-blue-600 selection:text-white min-h-screen flex flex-col">
+<body class="bg-slate-50 dark:bg-tech-950 text-slate-800 dark:text-slate-200 font-sans antialiased selection:bg-blue-600 selection:text-white min-h-screen flex flex-col transition-colors duration-200">
 
     <!-- Toast Notification Container -->
     @include('components.toast')

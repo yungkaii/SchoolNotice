@@ -3,6 +3,7 @@
 @source '../views/**/*.blade.php';
 @source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
 @source '../../storage/framework/views/*.php';
+@custom-variant dark (&:where(.dark, .dark *));
 
 @theme {
     --font-sans: 'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
@@ -281,4 +282,111 @@ html {
     background: rgba(7, 12, 24, 0.88);
     backdrop-filter: blur(16px);
     -webkit-backdrop-filter: blur(16px);
+}
+
+/* Global dark theme compatibility */
+html.dark {
+    color-scheme: dark;
+}
+
+html.dark body {
+    background-color: #070c18;
+    color: #cbd5e1;
+}
+
+html.dark #main-navbar,
+html.dark .admin-theme-surface,
+html.dark .delete-modal-panel,
+html.dark .toast-alert {
+    background-color: rgba(15, 23, 42, 0.96);
+    border-color: #334155;
+}
+
+html.dark .bg-white {
+    background-color: #111827;
+}
+
+html.dark .bg-slate-50 {
+    background-color: #111827;
+}
+
+html.dark .bg-slate-100 {
+    background-color: #172033;
+}
+
+html.dark .bg-slate-200 {
+    background-color: #334155;
+}
+
+html.dark .border-slate-100,
+html.dark .border-slate-200,
+html.dark .border-slate-300,
+html.dark .divide-slate-200 > :not([hidden]) ~ :not([hidden]) {
+    border-color: #334155;
+}
+
+html.dark .text-slate-950 {
+    color: #f8fafc;
+}
+
+html.dark .text-slate-900 {
+    color: #e2e8f0;
+}
+
+html.dark .text-slate-800,
+html.dark .text-slate-700 {
+    color: #cbd5e1;
+}
+
+html.dark .text-slate-600 {
+    color: #94a3b8;
+}
+
+html.dark .text-slate-500,
+html.dark .text-slate-400 {
+    color: #94a3b8;
+}
+
+html.dark input:not([type='checkbox']):not([type='radio']):not([type='file']),
+html.dark textarea,
+html.dark select {
+    background-color: #111827;
+    border-color: #334155;
+    color: #e2e8f0;
+}
+
+html.dark input::placeholder,
+html.dark textarea::placeholder {
+    color: #64748b;
+}
+
+html.dark option {
+    background-color: #111827;
+    color: #e2e8f0;
+}
+
+html.dark table thead,
+html.dark table tbody tr:hover {
+    background-color: rgba(30, 41, 59, 0.72);
+}
+
+html.dark table th,
+html.dark table td {
+    border-color: #334155;
+}
+
+html.dark .theme-toggle {
+    color: #cbd5e1;
+    border-color: #334155;
+    background-color: rgba(15, 23, 42, 0.9);
+}
+
+html.dark .theme-toggle:hover {
+    color: #fbbf24;
+    border-color: #475569;
+    background-color: rgba(30, 41, 59, 0.95);
+}
+
+html.dark img {
+    color-scheme: normal;
 }

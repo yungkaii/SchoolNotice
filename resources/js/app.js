@@ -1,5 +1,30 @@
 // SchoolNotice Modern Interactive Engine
 document.addEventListener('DOMContentLoaded', () => {
+    // Theme Toggle
+    const themeButtons = document.querySelectorAll('[data-theme-toggle]');
+    const syncThemeButtons = () => {
+        const isDark = document.documentElement.classList.contains('dark');
+        themeButtons.forEach((button) => {
+            button.setAttribute('aria-label', isDark ? 'Aktifkan mode terang' : 'Aktifkan mode gelap');
+            button.setAttribute('aria-pressed', isDark ? 'true' : 'false');
+            button.querySelectorAll('.theme-icon-sun').forEach((icon) => icon.classList.toggle('hidden', isDark));
+            button.querySelectorAll('.theme-icon-moon').forEach((icon) => icon.classList.toggle('hidden', !isDark));
+        });
+    };
+
+    themeButtons.forEach((button) => {
+        button.addEventListener('click', () => {
+            const isDark = document.documentElement.classList.toggle('dark');
+            try {
+                localStorage.setItem('schoolnotice-theme', isDark ? 'dark' : 'light');
+            } catch (error) {
+                // Theme still works for the current page when storage is unavailable.
+            }
+            syncThemeButtons();
+        });
+    });
+    syncThemeButtons();
+
     // 1. Reveal on Scroll using Intersection Observer
     const revealElements = document.querySelectorAll('.reveal-init');
     if ('IntersectionObserver' in window && revealElements.length > 0) {

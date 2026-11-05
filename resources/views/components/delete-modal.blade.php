@@ -1,6 +1,6 @@
 <!-- Global Delete Confirmation Modal -->
 <div id="delete-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-tech-950/75 backdrop-blur-sm transition-opacity">
-    <div class="relative w-full max-w-md bg-white rounded-xl p-6 md:p-8 shadow-2xl border border-slate-200 transform transition-all overflow-hidden">
+    <div class="delete-modal-panel relative w-full max-w-md bg-white rounded-xl p-6 md:p-8 shadow-2xl border border-slate-200 transform transition-all overflow-hidden">
         <!-- Danger stripe -->
         <div class="absolute top-0 left-0 right-0 h-1 bg-rose-600"></div>
 

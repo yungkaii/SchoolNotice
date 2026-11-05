@@ -110,7 +110,7 @@ class Event extends Model
         return Attribute::make(
             get: function () {
                 if ($this->image && Storage::disk('public')->exists($this->image)) {
-                    return Storage::disk('public')->url($this->image);
+                    return asset('storage/'.ltrim($this->image, '/'));
                 }
 
                 return asset('images/defaults/event-default.svg');

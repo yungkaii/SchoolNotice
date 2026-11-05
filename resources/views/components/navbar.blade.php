@@ -59,6 +59,15 @@
                 </a>
             </nav>
 
+            <button type="button" class="theme-toggle hidden lg:inline-flex p-2 rounded-lg border border-slate-200 bg-white text-slate-600 transition-colors" data-theme-toggle aria-label="Aktifkan mode gelap" title="Ganti tema">
+                <svg class="theme-icon-sun w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+                </svg>
+                <svg class="theme-icon-moon w-4 h-4 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z" />
+                </svg>
+            </button>
+
             <!-- Desktop Action Buttons (Hanya muncul jika sudah login) -->
             @auth
                 <div class="hidden lg:flex items-center gap-3">
@@ -98,6 +107,18 @@
             <a href="{{ route('prestasi.index') }}" class="block px-3 py-2.5 rounded-lg text-sm font-bold uppercase tracking-wider {{ request()->routeIs('prestasi.*') ? 'bg-blue-50 text-blue-700' : 'text-slate-700 hover:bg-slate-50' }}">
                 Prestasi
             </a>
+
+            <button type="button" class="theme-toggle w-full mt-2 flex items-center justify-between px-3 py-2.5 rounded-lg border border-slate-200 bg-white text-slate-700 transition-colors" data-theme-toggle aria-label="Aktifkan mode gelap">
+                <span class="text-sm font-bold uppercase tracking-wider">Tema</span>
+                <span class="inline-flex items-center">
+                    <svg class="theme-icon-sun w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+                    </svg>
+                    <svg class="theme-icon-moon w-5 h-5 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z" />
+                    </svg>
+                </span>
+            </button>
 
             @auth
                 <div class="pt-3 mt-3 border-t border-slate-200">
