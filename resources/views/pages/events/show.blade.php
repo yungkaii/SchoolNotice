@@ -6,10 +6,10 @@
 @section('content')
 <!-- Technical Breadcrumbs Bar -->
 <div class="bg-slate-100 border-b border-slate-200 py-3 font-mono text-xs text-slate-500">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center gap-2 overflow-x-auto">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center gap-2 overflow-x-auto no-scrollbar">
         <a href="{{ route('home') }}" class="hover:text-slate-900 transition-colors">BERANDA</a>
         <span>/</span>
-        <a href="{{ route('event.index') }}" class="hover:text-slate-900 transition-colors">AGENDA</a>
+        <a href="{{ route('event.index') }}" class="hover:text-slate-900 transition-colors">AGENDA ACARA</a>
         <span>/</span>
         <span class="text-slate-800 font-bold truncate max-w-xs sm:max-w-md uppercase">{{ $event->title }}</span>
     </div>
@@ -24,10 +24,10 @@
                 <div class="space-y-3">
                     <div class="flex items-center gap-2 font-mono text-xs">
                         <span class="px-2.5 py-1 rounded font-bold uppercase tracking-wider {{ $event->status === 'upcoming' ? 'bg-blue-100 text-blue-800 border border-blue-200' : ($event->status === 'ongoing' ? 'bg-amber-100 text-amber-800 border border-amber-200 animate-pulse' : 'bg-slate-100 text-slate-700 border border-slate-200') }}">
-                            STATUS: {{ $event->status === 'upcoming' ? 'Mendatang' : ($event->status === 'ongoing' ? 'Sedang Berlangsung' : 'Selesai') }}
+                            STATUS: {{ $event->status === 'upcoming' ? 'Akan Datang' : ($event->status === 'ongoing' ? 'Sedang Berlangsung' : 'Selesai') }}
                         </span>
                         <span class="text-slate-400">•</span>
-                        <span class="text-slate-500">KODE EVENT: EVT-{{ $event->id }}</span>
+                        <span class="text-slate-500">ID ACARA: #{{ $event->id }}</span>
                     </div>
 
                     <h1 class="text-2xl sm:text-3xl lg:text-4xl font-black text-slate-950 tracking-tight leading-snug">
@@ -40,25 +40,25 @@
                     <img src="{{ $event->image_url }}" alt="{{ $event->title }}" class="w-full max-h-[460px] object-cover">
                 </div>
 
-                <!-- Technical Specification Grid -->
+                <!-- Event Specification Grid -->
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 p-6 rounded-xl bg-slate-50 border border-slate-300 font-mono">
                     <div class="p-3 bg-white rounded-lg border border-slate-200">
-                        <span class="block text-[10px] uppercase text-slate-400 font-bold">Tanggal Pelaksanaan</span>
+                        <span class="block text-[10px] uppercase text-slate-400 font-bold">Hari & Tanggal</span>
                         <span class="block text-sm font-bold text-slate-900 mt-1 font-sans">{{ $event->event_date->translatedFormat('l, d F Y') }}</span>
                     </div>
 
                     <div class="p-3 bg-white rounded-lg border border-slate-200">
-                        <span class="block text-[10px] uppercase text-slate-400 font-bold">Waktu & Jam</span>
+                        <span class="block text-[10px] uppercase text-slate-400 font-bold">Waktu Acara</span>
                         <span class="block text-sm font-bold text-slate-900 mt-1 font-sans">{{ $event->formatted_time }}</span>
                     </div>
 
                     <div class="p-3 bg-white rounded-lg border border-slate-200">
-                        <span class="block text-[10px] uppercase text-slate-400 font-bold">Lokasi / Venue</span>
+                        <span class="block text-[10px] uppercase text-slate-400 font-bold">Tempat Acara</span>
                         <span class="block text-sm font-bold text-slate-900 mt-1 font-sans">{{ $event->location }}</span>
                     </div>
 
                     <div class="p-3 bg-white rounded-lg border border-slate-200">
-                        <span class="block text-[10px] uppercase text-slate-400 font-bold">Penanggung Jawab (PIC)</span>
+                        <span class="block text-[10px] uppercase text-slate-400 font-bold">Penanggung Jawab</span>
                         <span class="block text-sm font-bold text-blue-700 mt-1 font-sans">{{ $event->person_in_charge }}</span>
                     </div>
                 </div>
@@ -66,7 +66,7 @@
                 <!-- Description Body -->
                 <div class="space-y-4">
                     <h3 class="text-xs font-mono font-bold uppercase tracking-wider text-slate-900 border-b border-slate-200 pb-2">
-                        Deskripsi & Rincian Agenda
+                        Tentang Acara Ini
                     </h3>
                     <div class="prose prose-slate max-w-none text-slate-700 leading-relaxed font-sans text-base space-y-4">
                         {!! nl2br(e($event->description)) !!}
@@ -74,9 +74,9 @@
                 </div>
 
                 <div class="pt-6 border-t border-slate-200 flex items-center justify-between font-mono text-xs">
-                    <span class="text-slate-500">SMKN 1 Ciomas Calendar System</span>
+                    <span class="text-slate-500">Agenda Resmi SMKN 1 Ciomas</span>
                     <a href="{{ route('event.index') }}" class="text-blue-700 hover:text-blue-900 font-bold uppercase hover:underline">
-                        &larr; Kembali ke Kalender Agenda
+                        &larr; Kembali ke Daftar Acara
                     </a>
                 </div>
             </div>
@@ -88,9 +88,9 @@
                     <div class="p-6 rounded-xl bg-slate-950 text-white border border-slate-800 bg-tech-grid-dark space-y-4"
                          data-countdown-date="{{ $event->event_date->format('Y-m-d') }} {{ $event->start_time }}">
                         <span class="text-[10px] font-mono font-bold px-2 py-0.5 rounded bg-amber-500 text-slate-950 uppercase tracking-wider">
-                            HITUNG MUNDUR ACARA
+                            HITUNG MUNDUR
                         </span>
-                        <h4 class="text-base font-bold text-white tracking-tight">Waktu Menuju Kegiatan</h4>
+                        <h4 class="text-base font-bold text-white tracking-tight">Waktu Tersisa Menuju Acara</h4>
 
                         <div class="grid grid-cols-4 gap-2 text-center font-mono pt-2">
                             <div class="px-2 py-3 rounded bg-slate-900 border border-slate-800">
@@ -115,10 +115,10 @@
 
                 <!-- Contact Coordinator Box -->
                 <div class="p-6 rounded-xl bg-slate-50 border border-slate-300 space-y-3 font-mono text-xs">
-                    <span class="text-[10px] font-bold uppercase text-slate-500 block">KONTAK KOORDINATOR</span>
+                    <span class="text-[10px] font-bold uppercase text-slate-500 block">KONTAK PENANGGUNG JAWAB</span>
                     <h4 class="text-base font-bold text-slate-900 font-sans tracking-tight">{{ $event->person_in_charge }}</h4>
                     <p class="text-slate-600 font-sans leading-relaxed text-xs">
-                        Untuk konfirmasi kepesertaan atau pertanyaan seputar teknis agenda kegiatan di SMKN 1 Ciomas.
+                        Jika ada pertanyaan seputar acara ini atau ingin konfirmasi kehadiran, silakan hubungi pihak sekolah.
                     </p>
                     <div class="pt-3 border-t border-slate-200 space-y-1 text-slate-600">
                         <div>📍 {{ $event->location }}</div>

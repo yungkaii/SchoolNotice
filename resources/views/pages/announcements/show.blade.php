@@ -6,12 +6,12 @@
 @section('content')
 <!-- Technical Breadcrumbs Bar -->
 <div class="bg-slate-100 border-b border-slate-200 py-3 font-mono text-xs text-slate-500">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center gap-2 overflow-x-auto">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center gap-2 overflow-x-auto no-scrollbar">
         <a href="{{ route('home') }}" class="hover:text-slate-900 transition-colors">BERANDA</a>
         <span>/</span>
         <a href="{{ route('pengumuman.index') }}" class="hover:text-slate-900 transition-colors">PENGUMUMAN</a>
         <span>/</span>
-        <span class="text-slate-800 font-bold truncate max-w-xs sm:max-w-md uppercase">DOC.{{ str_pad($announcement->id, 4, '0', STR_PAD_LEFT) }}</span>
+        <span class="text-slate-800 font-bold truncate max-w-xs sm:max-w-md uppercase">#{{ str_pad($announcement->id, 4, '0', STR_PAD_LEFT) }}</span>
     </div>
 </div>
 
@@ -27,9 +27,9 @@
                         <span class="w-2 h-2 rounded-full bg-blue-700"></span>
                         <strong class="text-slate-950 font-bold">SMKN 1 CIOMAS</strong>
                         <span class="text-slate-400">|</span>
-                        <span>DOKUMEN RESMI</span>
+                        <span>PENGUMUMAN RESMI</span>
                     </div>
-                    <span class="text-slate-500">NO.REF: ED/{{ $announcement->published_at->format('Ymd') }}/{{ str_pad($announcement->id, 3, '0', STR_PAD_LEFT) }}</span>
+                    <span class="text-slate-500">Nomor: ED/{{ $announcement->published_at->format('Ymd') }}/{{ str_pad($announcement->id, 3, '0', STR_PAD_LEFT) }}</span>
                 </div>
 
                 <!-- Category & Dates -->
@@ -38,11 +38,12 @@
                         {{ $announcement->category->name ?? 'Pengumuman' }}
                     </span>
                     <span class="text-slate-500">
-                        RILIS: {{ $announcement->published_at ? $announcement->published_at->translatedFormat('l, d F Y') : '-' }}
+                        Tanggal: {{ $announcement->published_at ? $announcement->published_at->translatedFormat('l, d F Y') : '-' }}
                     </span>
                     @if ($announcement->expired_at)
-                        <span class="text-amber-800 font-bold bg-amber-50 px-2 py-0.5 rounded border border-amber-200">
-                            BERLAKU S/D: {{ $announcement->expired_at->translatedFormat('d M Y') }}
+                        <span class="inline-flex items-center gap-1.5 text-blue-800 font-bold bg-blue-50 px-2.5 py-1 rounded border border-blue-200 text-[11px]">
+                            <span class="w-1.5 h-1.5 rounded-full bg-blue-500"></span>
+                            Berlaku s/d: {{ $announcement->expired_at->translatedFormat('d M Y') }}
                         </span>
                     @endif
                 </div>
@@ -66,10 +67,10 @@
                 <div class="mt-10 pt-6 border-t border-slate-200 flex flex-col sm:flex-row items-center justify-between gap-4 font-mono text-xs">
                     <div class="flex items-center gap-2 text-slate-600">
                         <span class="text-emerald-600 font-bold">✓</span>
-                        <span>Informasi ini telah diverifikasi oleh Manajemen SMKN 1 Ciomas</span>
+                        <span>Informasi ini resmi disampaikan oleh pihak SMKN 1 Ciomas</span>
                     </div>
                     <a href="{{ route('pengumuman.index') }}" class="text-blue-700 hover:text-blue-900 font-bold uppercase hover:underline">
-                        &larr; Kembali ke Daftar Pengumuman
+                        &larr; Kembali ke Semua Pengumuman
                     </a>
                 </div>
             </article>
@@ -80,7 +81,7 @@
                 <div class="p-6 rounded-xl bg-slate-50 border border-slate-300 space-y-4">
                     <h3 class="text-xs font-mono font-bold uppercase tracking-wider text-slate-900 border-b border-slate-200 pb-3 flex items-center gap-2">
                         <span class="w-2 h-2 rounded-full bg-blue-700"></span>
-                        <span>Metadata Pengumuman</span>
+                        <span>Info Pengumuman</span>
                     </h3>
 
                     <dl class="space-y-3 text-xs font-mono">
@@ -93,17 +94,19 @@
                             <dd class="text-slate-800 font-bold mt-0.5">{{ $announcement->published_at->format('d F Y') }}</dd>
                         </div>
                         <div>
-                            <dt class="text-slate-400 text-[10px] uppercase">Status Tayang</dt>
+                            <dt class="text-slate-400 text-[10px] uppercase">Status</dt>
                             <dd class="mt-0.5">
-                                <span class="inline-block px-2 py-0.5 rounded text-[11px] font-bold uppercase {{ $announcement->status === 'published' ? 'bg-emerald-100 text-emerald-800' : 'bg-slate-200 text-slate-700' }}">
-                                    {{ $announcement->status }}
+                                <span class="inline-block px-2 py-0.5 rounded text-[11px] font-bold uppercase bg-emerald-100 text-emerald-800 border border-emerald-200">
+                                    Aktif
                                 </span>
                             </dd>
                         </div>
                         @if($announcement->expired_at)
                             <div>
                                 <dt class="text-slate-400 text-[10px] uppercase">Batas Berlaku</dt>
-                                <dd class="text-amber-700 font-bold mt-0.5">{{ $announcement->expired_at->format('d F Y') }}</dd>
+                                <dd class="mt-0.5 font-bold text-blue-700">
+                                    {{ $announcement->expired_at->format('d F Y') }}
+                                </dd>
                             </div>
                         @endif
                     </dl>
@@ -112,11 +115,11 @@
                 <!-- Help Desk Service Card -->
                 <div class="p-6 rounded-xl bg-slate-950 text-white border border-slate-800 bg-tech-grid-dark space-y-3">
                     <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-blue-900 text-blue-300 font-bold uppercase">
-                        LAYANAN INFORMASI
+                        BANTUAN & KONTAK
                     </span>
-                    <h4 class="text-base font-bold text-white tracking-tight">Perlu Klarifikasi Informasi?</h4>
+                    <h4 class="text-base font-bold text-white tracking-tight">Ada yang Ingin Ditanyakan?</h4>
                     <p class="text-xs text-slate-300 leading-relaxed font-normal">
-                        Silakan hubungi bagian Tata Usaha dan Kesiswaan SMKN 1 CIOMAS di jam kerja operasional.
+                        Silakan hubungi pihak Tata Usaha atau Kesiswaan SMKN 1 Ciomas pada hari dan jam kerja sekolah.
                     </p>
                     <div class="pt-2 border-t border-slate-800 text-xs font-mono text-slate-400 space-y-1">
                         <div>📞 (0251) 8632-456</div>
@@ -124,7 +127,7 @@
                     </div>
                     <div class="pt-2">
                         <a href="{{ route('pengumuman.index') }}" class="block text-center py-2 px-3 rounded bg-white text-slate-950 text-xs font-mono font-bold uppercase hover:bg-slate-100 transition-colors">
-                            &larr; Arsip Pengumuman
+                            &larr; Semua Pengumuman
                         </a>
                     </div>
                 </div>

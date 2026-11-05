@@ -9,7 +9,7 @@
 
         <div>
             <h1 class="text-base sm:text-lg font-bold text-slate-900 leading-tight">@yield('page_title', 'Dashboard')</h1>
-            <p class="text-xs text-slate-500 hidden sm:block">@yield('page_subtitle', 'Panel Kontrol Pusat Informasi SMKN 1 CIOMAS')</p>
+            <p class="text-xs text-slate-500 hidden sm:block">@yield('page_subtitle', 'Panel Admin SMKN 1 Ciomas')</p>
         </div>
     </div>
 
@@ -18,7 +18,7 @@
         <!-- Live System Status Pill -->
         <div class="hidden md:flex items-center gap-2 px-2.5 py-1 rounded-full bg-slate-100 border border-slate-200 text-[11px] font-mono text-slate-600">
             <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
-            <span>SISTEM VOKASI TERHUBUNG</span>
+            <span>STATUS: ONLINE</span>
         </div>
 
         <!-- Admin Profile -->

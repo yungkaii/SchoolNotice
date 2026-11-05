@@ -7,7 +7,7 @@ use App\Models\Event;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
-use Illuminate\Support\Str;
+use Illuminate\Validation\Rule;
 use Illuminate\View\View;
 
 class AdminEventController extends Controller
@@ -36,7 +36,7 @@ class AdminEventController extends Controller
     public function store(Request $request): RedirectResponse
     {
         $validated = $request->validate([
-            'title' => ['required', 'string', 'max:255'],
+            'title' => ['required', 'string', 'max:255', 'unique:events,title'],
             'description' => ['required', 'string'],
             'event_date' => ['required', 'date'],
             'start_time' => ['required'],
@@ -45,13 +45,26 @@ class AdminEventController extends Controller
             'person_in_charge' => ['required', 'string', 'max:255'],
             'status' => ['required', 'in:upcoming,ongoing,finished'],
             'image' => ['nullable', 'image', 'mimes:jpeg,png,jpg,webp,svg', 'max:3072'],
+        ], [
+            'title.required' => 'Nama acara/event wajib diisi.',
+            'title.max' => 'Nama acara/event maksimal 255 karakter.',
+            'title.unique' => 'Judul event sudah digunakan, silakan gunakan judul lain.',
+            'description.required' => 'Deskripsi acara wajib diisi.',
+            'event_date.required' => 'Tanggal acara wajib diisi.',
+            'start_time.required' => 'Waktu mulai acara wajib diisi.',
+            'location.required' => 'Lokasi acara wajib diisi.',
+            'person_in_charge.required' => 'Penanggung jawab acara wajib diisi.',
+            'status.required' => 'Status acara wajib dipilih.',
+            'image.image' => 'File harus berupa gambar.',
+            'image.mimes' => 'Format gambar harus jpeg, png, jpg, webp, atau svg.',
+            'image.max' => 'Ukuran gambar maksimal 3MB.',
         ]);
 
         if ($request->hasFile('image')) {
             $validated['image'] = $request->file('image')->store('events', 'public');
         }
 
-        $validated['slug'] = Str::slug($validated['title']);
+        $validated['slug'] = Event::generateUniqueSlug($validated['title']);
 
         Event::create($validated);
 
@@ -67,7 +80,7 @@ class AdminEventController extends Controller
     public function update(Request $request, Event $event): RedirectResponse
     {
         $validated = $request->validate([
-            'title' => ['required', 'string', 'max:255'],
+            'title' => ['required', 'string', 'max:255', Rule::unique('events', 'title')->ignore($event->id)],
             'description' => ['required', 'string'],
             'event_date' => ['required', 'date'],
             'start_time' => ['required'],
@@ -76,6 +89,19 @@ class AdminEventController extends Controller
             'person_in_charge' => ['required', 'string', 'max:255'],
             'status' => ['required', 'in:upcoming,ongoing,finished'],
             'image' => ['nullable', 'image', 'mimes:jpeg,png,jpg,webp,svg', 'max:3072'],
+        ], [
+            'title.required' => 'Nama acara/event wajib diisi.',
+            'title.max' => 'Nama acara/event maksimal 255 karakter.',
+            'title.unique' => 'Judul event sudah digunakan, silakan gunakan judul lain.',
+            'description.required' => 'Deskripsi acara wajib diisi.',
+            'event_date.required' => 'Tanggal acara wajib diisi.',
+            'start_time.required' => 'Waktu mulai acara wajib diisi.',
+            'location.required' => 'Lokasi acara wajib diisi.',
+            'person_in_charge.required' => 'Penanggung jawab acara wajib diisi.',
+            'status.required' => 'Status acara wajib dipilih.',
+            'image.image' => 'File harus berupa gambar.',
+            'image.mimes' => 'Format gambar harus jpeg, png, jpg, webp, atau svg.',
+            'image.max' => 'Ukuran gambar maksimal 3MB.',
         ]);
 
         if ($request->hasFile('image')) {
@@ -85,7 +111,10 @@ class AdminEventController extends Controller
             $validated['image'] = $request->file('image')->store('events', 'public');
         }
 
-        $validated['slug'] = Str::slug($validated['title']);
+        // Pertahankan slug lama agar tautan yang sudah dibagikan tidak rusak ketika judul diubah
+        if (empty($event->slug)) {
+            $validated['slug'] = Event::generateUniqueSlug($validated['title'], $event->id);
+        }
 
         $event->update($validated);
 

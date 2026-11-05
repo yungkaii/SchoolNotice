@@ -1,22 +1,22 @@
 @extends('layouts.admin')
 
-@section('title', 'Kelola Administrator')
-@section('page_title', 'Kelola Akun Administrator')
-@section('page_subtitle', 'Manajemen hak akses pengelola konten SchoolNotice SMKN 1 CIOMAS')
+@section('title', 'Kelola Pengguna')
+@section('page_title', 'Kelola Pengguna')
+@section('page_subtitle', 'Kelola akun admin dan staf pengelola website')
 
 @section('content')
 <div class="space-y-6 max-w-5xl mx-auto font-sans">
     <!-- Header Section -->
     <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
-            <h2 class="text-xl font-bold text-slate-900 tracking-tight">Kelola Akun Administrator</h2>
-            <p class="text-xs text-slate-500 mt-0.5">Pengguna terotorisasi dengan hak akses manajerial sistem</p>
+            <h2 class="text-xl font-bold text-slate-900 tracking-tight">Daftar Pengguna & Admin</h2>
+            <p class="text-xs text-slate-500 mt-0.5">Daftar akun yang dapat mengelola website sekolah</p>
         </div>
         <a href="{{ route('admin.users.create') }}" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 bg-tech-950 hover:bg-tech-900 text-white text-xs font-mono font-bold uppercase tracking-wider rounded-lg shadow-sm transition-all">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18 9v3m0 0v3m0-3h3m-3 0h-3m-2-5a4 4 0 11-8 0 4 4 0 018 0zM3 20a6 6 0 0112 0v1H3v-1z" />
             </svg>
-            <span>+ Tambah Admin</span>
+            <span>+ Tambah Pengguna</span>
         </a>
     </div>
 
@@ -26,9 +26,9 @@
             <table class="w-full text-left border-collapse text-xs">
                 <thead>
                     <tr class="bg-slate-50/80 border-b border-slate-200 text-[10px] font-mono font-bold uppercase tracking-wider text-slate-500">
-                        <th class="py-3 px-4">Nama Administrator</th>
+                        <th class="py-3 px-4">Nama Lengkap</th>
                         <th class="py-3 px-3">Alamat Email</th>
-                        <th class="py-3 px-3">Peran (Role)</th>
+                        <th class="py-3 px-3">Peran / Jabatan</th>
                         <th class="py-3 px-3">Terdaftar Sejak</th>
                         <th class="py-3 px-4 text-right">Aksi</th>
                     </tr>

@@ -39,9 +39,29 @@ class Event extends Model
 
         static::saving(function (Event $event) {
             if (empty($event->slug)) {
-                $event->slug = Str::slug($event->title);
+                $event->slug = static::generateUniqueSlug($event->title, $event->id);
             }
         });
+    }
+
+    public static function generateUniqueSlug(string $title, ?int $ignoreId = null): string
+    {
+        $slug = Str::slug($title);
+        if (empty($slug)) {
+            $slug = 'event-'.Str::random(6);
+        }
+
+        $originalSlug = $slug;
+        $counter = 1;
+
+        while (static::where('slug', $slug)
+            ->when($ignoreId, fn ($query) => $query->where('id', '!=', $ignoreId))
+            ->exists()) {
+            $slug = "{$originalSlug}-{$counter}";
+            $counter++;
+        }
+
+        return $slug;
     }
 
     public function scopeUpcoming(Builder $query): Builder

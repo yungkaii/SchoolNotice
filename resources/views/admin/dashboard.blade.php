@@ -1,12 +1,12 @@
 @extends('layouts.admin')
 
 @section('title', 'Dashboard')
-@section('page_title', 'Ringkasan & Statistik')
-@section('page_subtitle', 'Selamat datang di panel kontrol terpadu SMKN 1 CIOMAS')
+@section('page_title', 'Ringkasan Informasi')
+@section('page_subtitle', 'Selamat datang di panel admin SMKN 1 Ciomas')
 
 @section('content')
 <div class="space-y-8 font-sans">
-    <!-- 1. Telemetry Metric Cards -->
+    <!-- 1. Metric Cards -->
     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
         <!-- Card 1: Pengumuman -->
         <div class="p-5 rounded-xl bg-white border border-slate-200 shadow-sm relative overflow-hidden group hover:border-slate-300 transition-all">
@@ -17,7 +17,7 @@
                     <span class="block text-3xl font-mono font-black text-slate-900 mt-1" data-counter-target="{{ $stats['announcements_total'] }}">0</span>
                     <span class="inline-flex items-center gap-1.5 text-[11px] font-mono text-emerald-600 mt-1.5 font-semibold">
                         <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
-                        {{ $stats['announcements_published'] }} Terbit aktif
+                        {{ $stats['announcements_published'] }} Aktif
                     </span>
                 </div>
                 <div class="w-10 h-10 rounded-lg bg-amber-50 text-amber-600 border border-amber-200 flex items-center justify-center shrink-0">
@@ -33,11 +33,11 @@
             <div class="absolute top-0 left-0 right-0 h-1 bg-cobalt-500"></div>
             <div class="flex items-start justify-between">
                 <div>
-                    <span class="text-[11px] font-mono font-bold uppercase tracking-wider text-slate-500">Agenda & Event</span>
+                    <span class="text-[11px] font-mono font-bold uppercase tracking-wider text-slate-500">Agenda Acara</span>
                     <span class="block text-3xl font-mono font-black text-slate-900 mt-1" data-counter-target="{{ $stats['events_total'] }}">0</span>
                     <span class="inline-flex items-center gap-1.5 text-[11px] font-mono text-cobalt-600 mt-1.5 font-semibold">
                         <span class="w-1.5 h-1.5 rounded-full bg-cobalt-500"></span>
-                        {{ $stats['events_upcoming'] }} Agenda mendatang
+                        {{ $stats['events_upcoming'] }} Acara mendatang
                     </span>
                 </div>
                 <div class="w-10 h-10 rounded-lg bg-cobalt-50 text-cobalt-600 border border-cobalt-200 flex items-center justify-center shrink-0">
@@ -53,11 +53,11 @@
             <div class="absolute top-0 left-0 right-0 h-1 bg-emerald-500"></div>
             <div class="flex items-start justify-between">
                 <div>
-                    <span class="text-[11px] font-mono font-bold uppercase tracking-wider text-slate-500">Warta Berita</span>
+                    <span class="text-[11px] font-mono font-bold uppercase tracking-wider text-slate-500">Berita Sekolah</span>
                     <span class="block text-3xl font-mono font-black text-slate-900 mt-1" data-counter-target="{{ $stats['news_total'] }}">0</span>
                     <span class="inline-flex items-center gap-1.5 text-[11px] font-mono text-emerald-600 mt-1.5 font-semibold">
                         <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
-                        Artikel terpublikasi
+                        Berita terbit
                     </span>
                 </div>
                 <div class="w-10 h-10 rounded-lg bg-emerald-50 text-emerald-600 border border-emerald-200 flex items-center justify-center shrink-0">
@@ -73,11 +73,11 @@
             <div class="absolute top-0 left-0 right-0 h-1 bg-purple-500"></div>
             <div class="flex items-start justify-between">
                 <div>
-                    <span class="text-[11px] font-mono font-bold uppercase tracking-wider text-slate-500">Prestasi Vokasi</span>
+                    <span class="text-[11px] font-mono font-bold uppercase tracking-wider text-slate-500">Prestasi Siswa</span>
                     <span class="block text-3xl font-mono font-black text-slate-900 mt-1" data-counter-target="{{ $stats['achievements_total'] }}">0</span>
                     <span class="inline-flex items-center gap-1.5 text-[11px] font-mono text-purple-600 mt-1.5 font-semibold">
                         <span class="w-1.5 h-1.5 rounded-full bg-purple-500"></span>
-                        Medali & Juara
+                        Total Prestasi
                     </span>
                 </div>
                 <div class="w-10 h-10 rounded-lg bg-purple-50 text-purple-600 border border-purple-200 flex items-center justify-center shrink-0">
@@ -89,27 +89,27 @@
         </div>
     </div>
 
-    <!-- 2. Quick Actions Console Bar -->
+    <!-- 2. Quick Actions Bar -->
     <div class="p-5 sm:p-6 rounded-xl bg-tech-950 text-white border border-tech-800 shadow-md flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
         <div>
             <div class="flex items-center gap-2">
                 <span class="w-2 h-2 rounded-xs bg-amber-500"></span>
-                <h3 class="text-sm font-mono font-bold uppercase tracking-wider text-white">Konsol Aksi Cepat</h3>
+                <h3 class="text-sm font-mono font-bold uppercase tracking-wider text-white">Tambah Data Cepat</h3>
             </div>
-            <p class="text-xs text-slate-400 mt-0.5">Entri data publikasi baru langsung ke portal publik sekolah</p>
+            <p class="text-xs text-slate-400 mt-0.5">Buat postingan baru untuk website sekolah</p>
         </div>
         <div class="flex flex-wrap items-center gap-2">
             <a href="{{ route('admin.pengumuman.create') }}" class="px-3 py-1.5 rounded-lg text-xs font-mono font-bold uppercase tracking-wider text-tech-950 bg-amber-500 hover:bg-amber-400 transition-colors shadow-sm">
                 + Pengumuman
             </a>
             <a href="{{ route('admin.event.create') }}" class="px-3 py-1.5 rounded-lg text-xs font-mono font-bold uppercase tracking-wider text-white bg-cobalt-600 hover:bg-cobalt-500 transition-colors shadow-sm">
-                + Agenda Event
+                + Acara Baru
             </a>
             <a href="{{ route('admin.berita.create') }}" class="px-3 py-1.5 rounded-lg text-xs font-mono font-bold uppercase tracking-wider text-white bg-emerald-600 hover:bg-emerald-500 transition-colors shadow-sm">
-                + Berita Sekolah
+                + Berita Baru
             </a>
             <a href="{{ route('admin.prestasi.create') }}" class="px-3 py-1.5 rounded-lg text-xs font-mono font-bold uppercase tracking-wider text-white bg-purple-600 hover:bg-purple-500 transition-colors shadow-sm">
-                + Prestasi Siswa
+                + Prestasi Baru
             </a>
         </div>
     </div>
@@ -120,8 +120,8 @@
         <div class="lg:col-span-7 bg-white rounded-xl p-5 sm:p-6 border border-slate-200 shadow-sm">
             <div class="flex items-center justify-between mb-4 pb-3 border-b border-slate-100">
                 <div>
-                    <h3 class="text-sm font-bold text-slate-900">Pengumuman Terkini</h3>
-                    <p class="text-xs text-slate-500">Publikasi warta informasi resmi sekolah</p>
+                    <h3 class="text-sm font-bold text-slate-900">Pengumuman Terbaru</h3>
+                    <p class="text-xs text-slate-500">Daftar pengumuman resmi yang baru dibuat</p>
                 </div>
                 <a href="{{ route('admin.pengumuman.index') }}" class="text-xs font-mono font-bold text-amber-600 hover:text-amber-700">
                     Lihat Semua &rarr;
@@ -160,7 +160,7 @@
                             </tr>
                         @empty
                             <tr>
-                                <td colspan="4" class="py-6 text-center text-slate-400 font-mono text-xs">Belum ada pengumuman terdaftar.</td>
+                                <td colspan="4" class="py-6 text-center text-slate-400 font-mono text-xs">Belum ada pengumuman.</td>
                             </tr>
                         @endforelse
                     </tbody>
@@ -172,8 +172,8 @@
         <div class="lg:col-span-5 bg-white rounded-xl p-5 sm:p-6 border border-slate-200 shadow-sm">
             <div class="flex items-center justify-between mb-4 pb-3 border-b border-slate-100">
                 <div>
-                    <h3 class="text-sm font-bold text-slate-900">Agenda Terdekat</h3>
-                    <p class="text-xs text-slate-500">Jadwal kegiatan operasional & akademik</p>
+                    <h3 class="text-sm font-bold text-slate-900">Acara Terdekat</h3>
+                    <p class="text-xs text-slate-500">Jadwal kegiatan sekolah dalam waktu dekat</p>
                 </div>
                 <a href="{{ route('admin.event.index') }}" class="text-xs font-mono font-bold text-cobalt-600 hover:text-cobalt-700">
                     Kelola &rarr;
@@ -195,7 +195,7 @@
                         </a>
                     </div>
                 @empty
-                    <p class="text-xs font-mono text-slate-400 py-6 text-center">Tidak ada event mendatang.</p>
+                    <p class="text-xs font-mono text-slate-400 py-6 text-center">Belum ada acara mendatang.</p>
                 @endforelse
             </div>
         </div>
@@ -208,10 +208,10 @@
             <div class="flex items-center justify-between mb-4 pb-3 border-b border-slate-100">
                 <div>
                     <h3 class="text-sm font-bold text-slate-900">Berita Terbaru</h3>
-                    <p class="text-xs text-slate-500">Warta liputan terkini kegiatan sekolah</p>
+                    <p class="text-xs text-slate-500">Liputan dan artikel kegiatan sekolah terbaru</p>
                 </div>
                 <a href="{{ route('admin.berita.index') }}" class="text-xs font-mono font-bold text-emerald-600 hover:text-emerald-700">
-                    Semua Warta &rarr;
+                    Lihat Semua &rarr;
                 </a>
             </div>
 
@@ -232,7 +232,7 @@
                         </a>
                     </div>
                 @empty
-                    <p class="text-xs font-mono text-slate-400 text-center py-6">Belum ada berita terdaftar.</p>
+                    <p class="text-xs font-mono text-slate-400 text-center py-6">Belum ada berita.</p>
                 @endforelse
             </div>
         </div>
@@ -242,10 +242,10 @@
             <div class="flex items-center justify-between mb-4 pb-3 border-b border-slate-100">
                 <div>
                     <h3 class="text-sm font-bold text-slate-900">Prestasi Siswa Terbaru</h3>
-                    <p class="text-xs text-slate-500">Daftar torehan medali & kejuaraan terkini</p>
+                    <p class="text-xs text-slate-500">Daftar siswa berprestasi yang baru ditambahkan</p>
                 </div>
                 <a href="{{ route('admin.prestasi.index') }}" class="text-xs font-mono font-bold text-purple-600 hover:text-purple-700">
-                    Semua Prestasi &rarr;
+                    Lihat Semua &rarr;
                 </a>
             </div>
 

@@ -5,8 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
 
-    <title>@yield('title', 'SchoolNotice - Pusat Informasi & Pengumuman Sekolah') | SMKN 1 CIOMAS</title>
-    <meta name="description" content="@yield('meta_description', 'Portal resmi sistem informasi, pengumuman, agenda kegiatan, berita, dan prestasi siswa SMKN 1 CIOMAS.')">
+    <title>@yield('title', 'Informasi & Pengumuman Sekolah') | SMKN 1 CIOMAS</title>
+    <meta name="description" content="@yield('meta_description', 'Website resmi informasi, pengumuman penting, jadwal kegiatan, berita, dan prestasi siswa SMKN 1 Ciomas.')">
 
     <!-- Favicon -->
     <link rel="icon" type="image/png" href="{{ asset('images/logoskanic2.png') }}">

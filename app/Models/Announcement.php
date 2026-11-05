@@ -39,9 +39,29 @@ class Announcement extends Model
 
         static::saving(function (Announcement $announcement) {
             if (empty($announcement->slug)) {
-                $announcement->slug = Str::slug($announcement->title);
+                $announcement->slug = static::generateUniqueSlug($announcement->title, $announcement->id);
             }
         });
+    }
+
+    public static function generateUniqueSlug(string $title, ?int $ignoreId = null): string
+    {
+        $slug = Str::slug($title);
+        if (empty($slug)) {
+            $slug = 'pengumuman-'.Str::random(6);
+        }
+
+        $originalSlug = $slug;
+        $counter = 1;
+
+        while (static::where('slug', $slug)
+            ->when($ignoreId, fn ($query) => $query->where('id', '!=', $ignoreId))
+            ->exists()) {
+            $slug = "{$originalSlug}-{$counter}";
+            $counter++;
+        }
+
+        return $slug;
     }
 
     public function category(): BelongsTo
@@ -49,10 +69,31 @@ class Announcement extends Model
         return $this->belongsTo(Category::class);
     }
 
-    public function scopePublished(Builder $query): Builder
+    public function scopeActive(Builder $query): Builder
     {
         return $query->where('status', 'published')
-            ->whereDate('published_at', '<=', now()->toDateString());
+            ->whereDate('published_at', '<=', now()->toDateString())
+            ->where(function ($q) {
+                $q->whereNull('expired_at')
+                    ->orWhereDate('expired_at', '>', now()->toDateString());
+            });
+    }
+
+    public function scopeArchived(Builder $query): Builder
+    {
+        return $query->where(function ($q) {
+            $q->where('status', 'expired')
+                ->orWhere(function ($sub) {
+                    $sub->where('status', 'published')
+                        ->whereNotNull('expired_at')
+                        ->whereDate('expired_at', '<=', now()->toDateString());
+                });
+        });
+    }
+
+    public function scopePublished(Builder $query): Builder
+    {
+        return $this->scopeActive($query);
     }
 
     public function scopeSearch(Builder $query, ?string $search): Builder
@@ -89,6 +130,40 @@ class Announcement extends Model
     {
         return Attribute::make(
             get: fn () => Str::limit(strip_tags($this->content), 120)
+        );
+    }
+
+    protected function isExpired(): Attribute
+    {
+        return Attribute::make(
+            get: function (): bool {
+                if ($this->status === 'expired') {
+                    return true;
+                }
+
+                if ($this->expired_at && $this->expired_at->toDateString() <= now()->toDateString()) {
+                    return true;
+                }
+
+                return false;
+            }
+        );
+    }
+
+    protected function statusLabel(): Attribute
+    {
+        return Attribute::make(
+            get: function (): string {
+                if ($this->status === 'draft') {
+                    return 'Draf';
+                }
+
+                if ($this->is_expired) {
+                    return 'Arsip';
+                }
+
+                return 'Aktif';
+            }
         );
     }
 }

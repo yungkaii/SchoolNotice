@@ -16,7 +16,7 @@ class PublicAnnouncementController extends Controller
         $sort = $request->input('sort', 'newest');
 
         $query = Announcement::with('category')
-            ->published()
+            ->active()
             ->search($search);
 
         if ($categoryId) {
@@ -32,14 +32,24 @@ class PublicAnnouncementController extends Controller
         $announcements = $query->paginate(9)->withQueryString();
         $categories = Category::has('announcements')->get();
 
-        return view('pages.announcements.index', compact('announcements', 'categories', 'search', 'categoryId', 'sort'));
+        return view('pages.announcements.index', compact(
+            'announcements',
+            'categories',
+            'search',
+            'categoryId',
+            'sort'
+        ));
     }
 
     public function show(Announcement $announcement): View
     {
+        if ($announcement->is_expired || $announcement->status !== 'published') {
+            abort(404);
+        }
+
         $announcement->load('category');
 
-        $recentAnnouncements = Announcement::published()
+        $recentAnnouncements = Announcement::active()
             ->where('id', '!=', $announcement->id)
             ->latest('published_at')
             ->take(4)

@@ -1,19 +1,19 @@
 @extends('layouts.app')
 
 @section('title', 'Daftar Pengumuman')
-@section('meta_description', 'Pusat pengumuman resmi akademik, kesiswaan, beasiswa, dan kelulusan SMKN 1 CIOMAS.')
+@section('meta_description', 'Pusat informasi dan pengumuman resmi SMKN 1 CIOMAS.')
 
 @section('content')
 <!-- Technical Header Section -->
 <div class="bg-white border-b border-slate-200 py-12 lg:py-16 bg-tech-grid">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="max-w-3xl space-y-2">
-            <span class="text-xs font-mono font-bold uppercase tracking-wider text-blue-700">01 // INFORMASI RESMI</span>
+            <span class="text-xs font-mono font-bold uppercase tracking-wider text-blue-700">01 // PENGUMUMAN</span>
             <h1 class="text-3xl sm:text-4xl font-black text-slate-950 tracking-tight">
-                Pusat Pengumuman & Edaran Resmi
+                Pengumuman Resmi Sekolah
             </h1>
             <p class="text-base text-slate-600 leading-relaxed font-normal">
-                Pusat publikasi edaran kedinasan, kalender ujian kejuruan (UKK), beasiswa, kelulusan, dan tata tertib siswa SMKN 1 Ciomas.
+                Temukan seluruh pengumuman penting, jadwal ujian, informasi beasiswa, kelulusan, dan kegiatan sekolah di sini.
             </p>
         </div>
 
@@ -26,7 +26,7 @@
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
                     </svg>
                 </div>
-                <input type="text" name="q" value="{{ $search }}" placeholder="Cari judul pengumuman, nomor surat, atau kata kunci..." class="w-full pl-10 pr-4 py-2.5 rounded-lg text-sm bg-white border border-slate-300 focus:border-blue-700 focus:ring-1 focus:ring-blue-700 outline-none transition-all font-sans">
+                <input type="text" name="q" value="{{ $search }}" placeholder="Cari pengumuman..." class="w-full pl-10 pr-4 py-2.5 rounded-lg text-sm bg-white border border-slate-300 focus:border-blue-700 focus:ring-1 focus:ring-blue-700 outline-none transition-all font-sans">
             </div>
 
             <!-- Category Filter Dropdown -->
@@ -44,14 +44,14 @@
             <!-- Sort Filter -->
             <div class="w-full md:w-44">
                 <select name="sort" class="w-full px-3.5 py-2.5 rounded-lg text-sm bg-white border border-slate-300 text-slate-800 focus:border-blue-700 outline-none transition-all font-sans">
-                    <option value="newest" {{ $sort === 'newest' ? 'selected' : '' }}>Rilis Terbaru</option>
-                    <option value="oldest" {{ $sort === 'oldest' ? 'selected' : '' }}>Rilis Terlama</option>
+                    <option value="newest" {{ $sort === 'newest' ? 'selected' : '' }}>Terbaru</option>
+                    <option value="oldest" {{ $sort === 'oldest' ? 'selected' : '' }}>Terlama</option>
                 </select>
             </div>
 
             <!-- Submit Button -->
             <button type="submit" class="px-5 py-2.5 rounded-lg text-xs font-mono font-bold uppercase tracking-wider text-white bg-slate-950 hover:bg-blue-700 transition-colors flex items-center justify-center gap-1.5 shrink-0">
-                <span>Filter Data</span>
+                <span>Cari</span>
             </button>
             @if ($search || $categoryId || $sort !== 'newest')
                 <a href="{{ route('pengumuman.index') }}" class="px-4 py-2.5 rounded-lg text-xs font-mono font-bold uppercase tracking-wider text-slate-600 hover:bg-slate-200 border border-slate-300 transition-colors flex items-center justify-center shrink-0">
@@ -82,10 +82,10 @@
                                         {{ $announcement->category->name ?? 'Umum' }}
                                     </span>
                                     <span class="text-slate-300">•</span>
-                                    <span class="text-slate-500">RILIS: {{ $announcement->published_at->translatedFormat('l, d F Y') }}</span>
+                                    <span class="text-slate-500">Tanggal: {{ $announcement->published_at->translatedFormat('l, d F Y') }}</span>
                                     @if ($announcement->expired_at)
                                         <span class="text-slate-300">•</span>
-                                        <span class="text-amber-700 font-medium">Batas: {{ $announcement->expired_at->format('d M Y') }}</span>
+                                        <span class="text-blue-700 font-medium">Berlaku s/d: {{ $announcement->expired_at->format('d M Y') }}</span>
                                     @endif
                                 </div>
 
@@ -102,11 +102,11 @@
                         </div>
 
                         <div class="flex md:flex-col items-center md:items-end justify-between w-full md:w-auto pt-4 md:pt-0 border-t md:border-t-0 border-slate-100 shrink-0 gap-3">
-                            <span class="px-2.5 py-1 rounded-full text-[11px] font-mono font-bold uppercase {{ $announcement->status === 'published' ? 'bg-emerald-50 text-emerald-700 border border-emerald-200' : 'bg-slate-100 text-slate-600 border border-slate-200' }}">
-                                {{ $announcement->status }}
+                            <span class="px-2.5 py-1 rounded-full text-[11px] font-mono font-bold uppercase bg-emerald-50 text-emerald-700 border border-emerald-200">
+                                Aktif
                             </span>
                             <a href="{{ route('pengumuman.show', $announcement->slug) }}" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-mono font-bold uppercase text-white bg-slate-900 group-hover:bg-blue-600 transition-colors shadow-2xs">
-                                <span>BACA DOKUMEN</span>
+                                <span>BACA PENGUMUMAN</span>
                                 <span>&rarr;</span>
                             </a>
                         </div>
@@ -126,13 +126,13 @@
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
                     </svg>
                 </div>
-                <h3 class="text-base font-bold text-slate-900">Tidak ada pengumuman ditemukan</h3>
+                <h3 class="text-base font-bold text-slate-900">Pengumuman tidak ditemukan</h3>
                 <p class="text-xs text-slate-500 mt-1 max-w-sm mx-auto font-mono">
-                    Coba sesuaikan kata kunci pencarian atau bersihkan filter kategori yang sedang aktif.
+                    Coba gunakan kata kunci lain atau pilih semua kategori.
                 </p>
                 <div class="mt-4">
                     <a href="{{ route('pengumuman.index') }}" class="px-4 py-2 rounded-lg bg-slate-900 text-white text-xs font-mono font-bold hover:bg-slate-800 transition-colors">
-                        Reset Semua Filter
+                        Tampilkan Semua
                     </a>
                 </div>
             </div>

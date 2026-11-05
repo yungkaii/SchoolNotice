@@ -5,12 +5,12 @@
             <div class="flex items-center gap-4">
                 <span class="inline-flex items-center gap-1.5 text-slate-300">
                     <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
-                    <span>SISTEM INFORMASI AKTIF</span>
+                    <span>STATUS: AKTIF</span>
                 </span>
                 <span class="text-slate-700">•</span>
                 <span>NPSN: <span class="text-slate-200 font-semibold">20268412</span></span>
                 <span class="text-slate-700">•</span>
-                <span>AKREDITASI: <span class="text-amber-400 font-semibold">"A" (UNGGUL)</span></span>
+                <span>AKREDITASI: <span class="text-amber-400 font-semibold">"A" (Sangat Baik)</span></span>
             </div>
             <div class="flex items-center gap-4 text-slate-400">
                 <span>📍 Kec. Ciomas, Kab. Bogor</span>
@@ -34,7 +34,7 @@
                 <div>
                     <div class="flex items-center gap-2">
                         <span class="text-lg font-black tracking-tight text-slate-950 font-sans group-hover:text-blue-700 transition-colors">School<span class="text-blue-700 group-hover:text-amber-500 transition-colors">Notice</span></span>
-                        <span class="text-[10px] font-mono font-bold px-1.5 py-0.5 rounded bg-blue-50 text-blue-700 border border-blue-200/80 shadow-2xs">PORTAL</span>
+                        <span class="text-[10px] font-mono font-bold px-1.5 py-0.5 rounded bg-blue-50 text-blue-700 border border-blue-200/80 shadow-2xs">INFO RESMI</span>
                     </div>
                     <span class="block text-[11px] font-bold text-slate-500 uppercase tracking-wider font-mono">SMKN 1 CIOMAS</span>
                 </div>
@@ -49,10 +49,10 @@
                     @if(request()->routeIs('pengumuman.*'))<span class="inline-block w-1.5 h-1.5 rounded-full bg-blue-600 mr-1.5 -translate-y-0.5"></span>@endif Pengumuman
                 </a>
                 <a href="{{ route('event.index') }}" class="px-3.5 py-2 rounded-xl text-xs uppercase tracking-wider font-bold transition-all {{ request()->routeIs('event.*') ? 'text-blue-700 bg-blue-50/90 border border-blue-200/80 shadow-xs' : 'text-slate-700 hover:text-slate-950 hover:bg-slate-100/80' }}">
-                    @if(request()->routeIs('event.*'))<span class="inline-block w-1.5 h-1.5 rounded-full bg-blue-600 mr-1.5 -translate-y-0.5"></span>@endif Agenda & Event
+                    @if(request()->routeIs('event.*'))<span class="inline-block w-1.5 h-1.5 rounded-full bg-blue-600 mr-1.5 -translate-y-0.5"></span>@endif Agenda Acara
                 </a>
                 <a href="{{ route('berita.index') }}" class="px-3.5 py-2 rounded-xl text-xs uppercase tracking-wider font-bold transition-all {{ request()->routeIs('berita.*') ? 'text-blue-700 bg-blue-50/90 border border-blue-200/80 shadow-xs' : 'text-slate-700 hover:text-slate-950 hover:bg-slate-100/80' }}">
-                    @if(request()->routeIs('berita.*'))<span class="inline-block w-1.5 h-1.5 rounded-full bg-blue-600 mr-1.5 -translate-y-0.5"></span>@endif Warta Berita
+                    @if(request()->routeIs('berita.*'))<span class="inline-block w-1.5 h-1.5 rounded-full bg-blue-600 mr-1.5 -translate-y-0.5"></span>@endif Berita
                 </a>
                 <a href="{{ route('prestasi.index') }}" class="px-3.5 py-2 rounded-xl text-xs uppercase tracking-wider font-bold transition-all {{ request()->routeIs('prestasi.*') ? 'text-blue-700 bg-blue-50/90 border border-blue-200/80 shadow-xs' : 'text-slate-700 hover:text-slate-950 hover:bg-slate-100/80' }}">
                     @if(request()->routeIs('prestasi.*'))<span class="inline-block w-1.5 h-1.5 rounded-full bg-blue-600 mr-1.5 -translate-y-0.5"></span>@endif Prestasi
@@ -64,7 +64,7 @@
                 <div class="hidden lg:flex items-center gap-3">
                     <a href="{{ route('admin.dashboard') }}" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg text-xs font-mono font-bold tracking-wider text-white bg-slate-950 hover:bg-blue-700 border border-slate-800 transition-all">
                         <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
-                        <span>ADMIN CONSOLE</span>
+                        <span>HALAMAN ADMIN</span>
                     </a>
                 </div>
             @endauth
@@ -90,10 +90,10 @@
                 Pengumuman
             </a>
             <a href="{{ route('event.index') }}" class="block px-3 py-2.5 rounded-lg text-sm font-bold uppercase tracking-wider {{ request()->routeIs('event.*') ? 'bg-blue-50 text-blue-700' : 'text-slate-700 hover:bg-slate-50' }}">
-                Agenda & Event
+                Agenda Acara
             </a>
             <a href="{{ route('berita.index') }}" class="block px-3 py-2.5 rounded-lg text-sm font-bold uppercase tracking-wider {{ request()->routeIs('berita.*') ? 'bg-blue-50 text-blue-700' : 'text-slate-700 hover:bg-slate-50' }}">
-                Warta Berita
+                Berita
             </a>
             <a href="{{ route('prestasi.index') }}" class="block px-3 py-2.5 rounded-lg text-sm font-bold uppercase tracking-wider {{ request()->routeIs('prestasi.*') ? 'bg-blue-50 text-blue-700' : 'text-slate-700 hover:bg-slate-50' }}">
                 Prestasi
@@ -102,7 +102,7 @@
             @auth
                 <div class="pt-3 mt-3 border-t border-slate-200">
                     <a href="{{ route('admin.dashboard') }}" class="flex items-center justify-center gap-2 w-full px-4 py-2.5 rounded-lg text-xs font-mono font-bold uppercase tracking-wider text-white bg-slate-900 hover:bg-blue-700">
-                        Admin Dashboard &rarr;
+                        Halaman Admin &rarr;
                     </a>
                 </div>
             @endauth

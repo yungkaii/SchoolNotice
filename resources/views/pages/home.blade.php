@@ -20,12 +20,12 @@
                 </div>
 
                 <h1 class="text-3xl sm:text-5xl lg:text-6xl font-black text-slate-950 tracking-tight leading-[1.12]">
-                    Sistem Informasi & <br>
-                    <span class="text-blue-700 underline decoration-amber-500 decoration-4 underline-offset-8">Warta Resmi Sekolah.</span>
+                    Pusat Informasi & <br>
+                    <span class="text-blue-700 underline decoration-amber-500 decoration-4 underline-offset-8">Pengumuman Sekolah.</span>
                 </h1>
 
                 <p class="text-base sm:text-lg text-slate-600 leading-relaxed max-w-2xl font-normal">
-                    Pusat keterbukaan informasi akademik kejuruan, kalender agenda kegiatan, uji kompetensi, pengumuman kedinasan, dan etalase capaian prestasi kejuruan SMKN 1 Ciomas.
+                    Tempat melihat pengumuman penting, jadwal kegiatan, berita terbaru, dan deretan prestasi membanggakan dari siswa-siswi SMKN 1 Ciomas.
                 </p>
 
                 <!-- Dual Technical Action Buttons -->
@@ -34,13 +34,13 @@
                         <svg class="w-4 h-4 text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5.882V19.24a1.76 1.76 0 01-3.417.592l-2.147-6.15M18 13a3 3 0 100-6M5.436 13.683A4.001 4.001 0 017 6h1.832c4.1 0 7.625-1.234 9.168-3v14c-1.543-1.766-5.067-3-9.168-3H7a3.988 3.988 0 01-1.564-.317z" />
                         </svg>
-                        <span>Telusuri Pengumuman</span>
+                        <span>Lihat Pengumuman</span>
                     </a>
                     <a href="{{ route('event.index') }}" class="px-6 py-3 rounded-xl bg-white hover:bg-slate-50 text-slate-800 font-mono text-xs font-bold uppercase tracking-wider border border-slate-300 hover-lift transition-all flex items-center gap-2 shadow-xs">
                         <svg class="w-4 h-4 text-slate-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
                         </svg>
-                        <span>Kalender Agenda</span>
+                        <span>Jadwal Acara</span>
                     </a>
                 </div>
 
@@ -52,15 +52,15 @@
                     </div>
                     <div class="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-slate-50 border border-slate-200/80">
                         <span class="text-blue-500 font-bold">✓</span>
-                        <span>5 KEAHLIAN</span>
+                        <span>5 JURUSAN</span>
                     </div>
                     <div class="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-slate-50 border border-slate-200/80">
                         <span class="text-emerald-500 font-bold">✓</span>
-                        <span>MITRA DUDI</span>
+                        <span>MITRA INDUSTRI</span>
                     </div>
                     <div class="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-slate-50 border border-slate-200/80">
                         <span class="text-purple-500 font-bold">✓</span>
-                        <span>LSP-P1 TEKNIS</span>
+                        <span>SERTIFIKASI RESMI</span>
                     </div>
                 </div>
             </div>
@@ -74,9 +74,9 @@
                     <div class="flex items-center justify-between pb-5 border-b border-slate-800">
                         <div class="flex items-center gap-2">
                             <div class="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse"></div>
-                            <span class="text-xs font-mono font-bold tracking-wider uppercase text-slate-300">TELEMETRI SISTEM VOKASI</span>
+                            <span class="text-xs font-mono font-bold tracking-wider uppercase text-slate-300">RINGKASAN DATA SEKOLAH</span>
                         </div>
-                        <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-slate-900 border border-slate-700 text-slate-400">ONLINE</span>
+                        <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-slate-900 border border-slate-700 text-slate-400">AKTIF</span>
                     </div>
 
                     <!-- Counter Grid -->
@@ -84,25 +84,25 @@
                         <div class="p-4 rounded-xl bg-slate-900/90 border border-slate-800 hover:border-slate-700 transition-colors">
                             <span class="block text-[10px] font-mono font-bold text-slate-400 uppercase">Pengumuman</span>
                             <span class="block text-3xl sm:text-4xl font-black font-mono text-white mt-1" data-counter-target="{{ $stats['announcements'] }}">0</span>
-                            <span class="block text-[11px] font-mono text-blue-400 mt-1">Rilis Kedinasan</span>
+                            <span class="block text-[11px] font-mono text-blue-400 mt-1">Sudah Diumumkan</span>
                         </div>
 
                         <div class="p-4 rounded-xl bg-slate-900/90 border border-slate-800 hover:border-slate-700 transition-colors">
-                            <span class="block text-[10px] font-mono font-bold text-slate-400 uppercase">Agenda Aktif</span>
+                            <span class="block text-[10px] font-mono font-bold text-slate-400 uppercase">Agenda Acara</span>
                             <span class="block text-3xl sm:text-4xl font-black font-mono text-amber-400 mt-1" data-counter-target="{{ $stats['events'] }}">0</span>
-                            <span class="block text-[11px] font-mono text-amber-300 mt-1">Jadwal Mendatang</span>
+                            <span class="block text-[11px] font-mono text-amber-300 mt-1">Akan Datang</span>
                         </div>
 
                         <div class="p-4 rounded-xl bg-slate-900/90 border border-slate-800 hover:border-slate-700 transition-colors">
-                            <span class="block text-[10px] font-mono font-bold text-slate-400 uppercase">Warta Berita</span>
+                            <span class="block text-[10px] font-mono font-bold text-slate-400 uppercase">Berita Sekolah</span>
                             <span class="block text-3xl sm:text-4xl font-black font-mono text-white mt-1" data-counter-target="{{ $stats['news'] }}">0</span>
-                            <span class="block text-[11px] font-mono text-slate-400 mt-1">Dokumentasi</span>
+                            <span class="block text-[11px] font-mono text-slate-400 mt-1">Artikel Terbit</span>
                         </div>
 
                         <div class="p-4 rounded-xl bg-slate-900/90 border border-slate-800 hover:border-slate-700 transition-colors">
-                            <span class="block text-[10px] font-mono font-bold text-slate-400 uppercase">Rekor Juara</span>
+                            <span class="block text-[10px] font-mono font-bold text-slate-400 uppercase">Prestasi Siswa</span>
                             <span class="block text-3xl sm:text-4xl font-black font-mono text-emerald-400 mt-1" data-counter-target="{{ $stats['achievements'] }}">0</span>
-                            <span class="block text-[11px] font-mono text-emerald-300 mt-1">Prestasi Siswa</span>
+                            <span class="block text-[11px] font-mono text-emerald-300 mt-1">Juara & Medali</span>
                         </div>
                     </div>
 
@@ -126,63 +126,63 @@
             <div>
                 <span class="text-[11px] font-mono font-bold uppercase tracking-wider text-blue-700 flex items-center gap-2">
                     <span class="w-1.5 h-1.5 rounded-full bg-blue-600 animate-pulse"></span>
-                    <span>PROGRAM VOKASI UNGGULAN</span>
+                    <span>JURUSAN KAMI</span>
                 </span>
                 <h2 class="text-xl sm:text-2xl font-black text-slate-950 tracking-tight mt-1">
-                    5 Konsentrasi Keahlian SMKN 1 Ciomas
+                    5 Jurusan Pilihan di SMKN 1 Ciomas
                 </h2>
             </div>
-            <span class="text-xs font-mono text-slate-500">Berbasis Kurikulum Industri & Standar LSP-P1</span>
+            <span class="text-xs font-mono text-slate-500">Siap kerja dengan keahlian yang sesuai kebutuhan dunia industri</span>
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
             <!-- 1. PPLG -->
-            <div class="p-5 rounded-2xl bg-slate-50 hover:bg-white border border-slate-200 hover:border-blue-500 hover-lift shadow-xs group transition-all">
-                <div class="w-10 h-10 rounded-xl bg-blue-100 text-blue-700 flex items-center justify-center font-bold text-lg mb-3.5 group-hover:bg-blue-600 group-hover:text-white transition-colors shadow-2xs">
-                    💻
+            <div class="p-5 rounded-2xl bg-slate-50 hover:bg-white border border-slate-200 hover:border-blue-500 hover-lift shadow-xs group transition-all flex flex-col">
+                <div class="w-12 h-12 rounded-xl bg-white border border-slate-200/90 p-1 flex items-center justify-center mb-3.5 group-hover:border-blue-500 group-hover:scale-105 transition-all shadow-xs shrink-0">
+                    <img src="{{ asset('images/pplglogo.png') }}" alt="Logo PPLG SMKN 1 Ciomas" class="w-full h-full object-contain">
                 </div>
-                <span class="inline-block px-2 py-0.5 rounded text-[10px] font-mono font-bold uppercase bg-blue-50 text-blue-700 border border-blue-200 mb-2">PPLG</span>
+                <span class="inline-block px-2 py-0.5 rounded text-[10px] font-mono font-bold uppercase bg-blue-50 text-blue-700 border border-blue-200 mb-2 self-start">PPLG</span>
                 <h3 class="text-sm font-bold text-slate-900 group-hover:text-blue-700 transition-colors leading-snug">Pengembangan Perangkat Lunak & Gim</h3>
                 <p class="text-[11px] text-slate-500 mt-1.5 leading-relaxed">Software, Web, Mobile App & Game Development</p>
             </div>
 
             <!-- 2. BCF -->
-            <div class="p-5 rounded-2xl bg-slate-50 hover:bg-white border border-slate-200 hover:border-rose-500 hover-lift shadow-xs group transition-all">
-                <div class="w-10 h-10 rounded-xl bg-rose-100 text-rose-700 flex items-center justify-center font-bold text-lg mb-3.5 group-hover:bg-rose-600 group-hover:text-white transition-colors shadow-2xs">
-                    🎥
+            <div class="p-5 rounded-2xl bg-slate-50 hover:bg-white border border-slate-200 hover:border-rose-500 hover-lift shadow-xs group transition-all flex flex-col">
+                <div class="w-12 h-12 rounded-xl bg-white border border-slate-200/90 p-1 flex items-center justify-center mb-3.5 group-hover:border-rose-500 group-hover:scale-105 transition-all shadow-xs shrink-0">
+                    <img src="{{ asset('images/bcflogo.png') }}" alt="Logo BCF SMKN 1 Ciomas" class="w-full h-full object-contain">
                 </div>
-                <span class="inline-block px-2 py-0.5 rounded text-[10px] font-mono font-bold uppercase bg-rose-50 text-rose-700 border border-rose-200 mb-2">BCF</span>
+                <span class="inline-block px-2 py-0.5 rounded text-[10px] font-mono font-bold uppercase bg-rose-50 text-rose-700 border border-rose-200 mb-2 self-start">BCF</span>
                 <h3 class="text-sm font-bold text-slate-900 group-hover:text-rose-700 transition-colors leading-snug">Broadcasting & Perfilman</h3>
                 <p class="text-[11px] text-slate-500 mt-1.5 leading-relaxed">Sinematografi, Produksi Audio Visual & Live Broadcast</p>
             </div>
 
             <!-- 3. Animasi -->
-            <div class="p-5 rounded-2xl bg-slate-50 hover:bg-white border border-slate-200 hover:border-purple-500 hover-lift shadow-xs group transition-all">
-                <div class="w-10 h-10 rounded-xl bg-purple-100 text-purple-700 flex items-center justify-center font-bold text-lg mb-3.5 group-hover:bg-purple-600 group-hover:text-white transition-colors shadow-2xs">
-                    🎨
+            <div class="p-5 rounded-2xl bg-slate-50 hover:bg-white border border-slate-200 hover:border-purple-500 hover-lift shadow-xs group transition-all flex flex-col">
+                <div class="w-12 h-12 rounded-xl bg-white border border-slate-200/90 p-1 flex items-center justify-center mb-3.5 group-hover:border-purple-500 group-hover:scale-105 transition-all shadow-xs shrink-0">
+                    <img src="{{ asset('images/animasilogo.png') }}" alt="Logo Animasi SMKN 1 Ciomas" class="w-full h-full object-contain">
                 </div>
-                <span class="inline-block px-2 py-0.5 rounded text-[10px] font-mono font-bold uppercase bg-purple-50 text-purple-700 border border-purple-200 mb-2">ANIMASI</span>
+                <span class="inline-block px-2 py-0.5 rounded text-[10px] font-mono font-bold uppercase bg-purple-50 text-purple-700 border border-purple-200 mb-2 self-start">ANIMASI</span>
                 <h3 class="text-sm font-bold text-slate-900 group-hover:text-purple-700 transition-colors leading-snug">Animasi Digital 2D & 3D</h3>
                 <p class="text-[11px] text-slate-500 mt-1.5 leading-relaxed">Concept Art, 3D Modeling & Visual Effects</p>
             </div>
 
             <!-- 4. Teknik Otomotif -->
-            <div class="p-5 rounded-2xl bg-slate-50 hover:bg-white border border-slate-200 hover:border-amber-500 hover-lift shadow-xs group transition-all">
-                <div class="w-10 h-10 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center font-bold text-lg mb-3.5 group-hover:bg-amber-600 group-hover:text-white transition-colors shadow-2xs">
-                    🚗
+            <div class="p-5 rounded-2xl bg-slate-50 hover:bg-white border border-slate-200 hover:border-blue-600 hover-lift shadow-xs group transition-all flex flex-col">
+                <div class="w-12 h-12 rounded-xl bg-white border border-slate-200/90 p-1 flex items-center justify-center mb-3.5 group-hover:border-blue-600 group-hover:scale-105 transition-all shadow-xs shrink-0">
+                    <img src="{{ asset('images/tologo.png') }}" alt="Logo Teknik Otomotif SMKN 1 Ciomas" class="w-full h-full object-contain">
                 </div>
-                <span class="inline-block px-2 py-0.5 rounded text-[10px] font-mono font-bold uppercase bg-amber-50 text-amber-700 border border-amber-200 mb-2">OTOMOTIF</span>
-                <h3 class="text-sm font-bold text-slate-900 group-hover:text-amber-700 transition-colors leading-snug">Teknik Otomotif</h3>
+                <span class="inline-block px-2 py-0.5 rounded text-[10px] font-mono font-bold uppercase bg-blue-50 text-blue-700 border border-blue-200 mb-2 self-start">TO</span>
+                <h3 class="text-sm font-bold text-slate-900 group-hover:text-blue-700 transition-colors leading-snug">Teknik Otomotif</h3>
                 <p class="text-[11px] text-slate-500 mt-1.5 leading-relaxed">Perawatan Kendaraan Modern & Teknologi Ototronik</p>
             </div>
 
-            <!-- 5. Teknik Pengelasan -->
-            <div class="p-5 rounded-2xl bg-slate-50 hover:bg-white border border-slate-200 hover:border-teal-500 hover-lift shadow-xs group transition-all">
-                <div class="w-10 h-10 rounded-xl bg-teal-100 text-teal-700 flex items-center justify-center font-bold text-lg mb-3.5 group-hover:bg-teal-600 group-hover:text-white transition-colors shadow-2xs">
-                    ⚡
+            <!-- 5. Teknik Pengelasan & Fabrikasi Logam -->
+            <div class="p-5 rounded-2xl bg-slate-50 hover:bg-white border border-slate-200 hover:border-red-500 hover-lift shadow-xs group transition-all flex flex-col">
+                <div class="w-12 h-12 rounded-xl bg-white border border-slate-200/90 p-1 flex items-center justify-center mb-3.5 group-hover:border-red-500 group-hover:scale-105 transition-all shadow-xs shrink-0">
+                    <img src="{{ asset('images/tpfllogo.png') }}" alt="Logo TPFL SMKN 1 Ciomas" class="w-full h-full object-contain">
                 </div>
-                <span class="inline-block px-2 py-0.5 rounded text-[10px] font-mono font-bold uppercase bg-teal-50 text-teal-700 border border-teal-200 mb-2">PENGELASAN</span>
-                <h3 class="text-sm font-bold text-slate-900 group-hover:text-teal-700 transition-colors leading-snug">Teknik Pengelasan & Logam</h3>
+                <span class="inline-block px-2 py-0.5 rounded text-[10px] font-mono font-bold uppercase bg-red-50 text-red-700 border border-red-200 mb-2 self-start">TPFL</span>
+                <h3 class="text-sm font-bold text-slate-900 group-hover:text-red-700 transition-colors leading-snug">Teknik Pengelasan & Fabrikasi Logam</h3>
                 <p class="text-[11px] text-slate-500 mt-1.5 leading-relaxed">SMAW, GTAW, GMAW & Fabrikasi Konstruksi Logam</p>
             </div>
         </div>
@@ -195,13 +195,13 @@
         <!-- Section Header -->
         <div class="flex flex-col md:flex-row md:items-end justify-between mb-10 pb-4 border-b border-slate-200 gap-4">
             <div>
-                <span class="text-xs font-mono font-bold uppercase tracking-wider text-blue-700">01 // INFORMASI RESMI</span>
+                <span class="text-xs font-mono font-bold uppercase tracking-wider text-blue-700">01 // PENGUMUMAN</span>
                 <h2 class="text-2xl sm:text-3xl font-black text-slate-950 tracking-tight mt-1">
-                    Pengumuman & Edaran Kedinasan
+                    Pengumuman Terbaru Sekolah
                 </h2>
             </div>
             <a href="{{ route('pengumuman.index') }}" class="inline-flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-wider text-blue-700 hover:text-blue-900">
-                <span>Daftar Pengumuman Lengkap</span>
+                <span>Lihat Semua Pengumuman</span>
                 <span>&rarr;</span>
             </a>
         </div>
@@ -226,7 +226,7 @@
                                     <svg class="w-3.5 h-3.5 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
                                     </svg>
-                                    <span>TAYANG: {{ $featured->published_at->format('d M Y') }}</span>
+                                    <span>Tanggal: {{ $featured->published_at->format('d M Y') }}</span>
                                 </span>
                             </div>
 
@@ -252,11 +252,11 @@
                             @else
                                 <span class="text-xs font-mono text-emerald-600 font-semibold flex items-center gap-1.5">
                                     <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
-                                    <span>Berlaku Terbuka</span>
+                                    <span>Informasi Resmi</span>
                                 </span>
                             @endif
                             <a href="{{ route('pengumuman.show', $featured->slug) }}" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-slate-900 group-hover:bg-blue-600 text-white text-xs font-mono font-bold uppercase transition-colors shadow-2xs">
-                                <span>BACA EDARAN</span>
+                                <span>BACA PENGUMUMAN</span>
                                 <span>&rarr;</span>
                             </a>
                         </div>
@@ -299,17 +299,17 @@
                         <div class="absolute -right-8 -bottom-8 w-32 h-32 bg-blue-600/10 rounded-full blur-xl pointer-events-none"></div>
                         <div class="space-y-0.5 relative">
                             <span class="text-[11px] font-mono text-amber-400 font-bold block">PENGUMUMAN LAINNYA</span>
-                            <span class="text-xs text-slate-300 block">Arsip dan dokumen edaran akademik lengkap</span>
+                            <span class="text-xs text-slate-300 block">Kumpulan pengumuman dan info penting sekolah lainnya</span>
                         </div>
                         <a href="{{ route('pengumuman.index') }}" class="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-500 text-xs font-mono font-bold text-white transition-all shadow-md relative shrink-0">
-                            Buka Arsip &rarr;
+                            Lihat Semua &rarr;
                         </a>
                     </div>
                 </div>
             </div>
         @else
             <div class="p-12 rounded-2xl bg-white border border-slate-200 text-center">
-                <p class="text-sm text-slate-500 font-mono">Belum ada pengumuman resmi yang diterbitkan.</p>
+                <p class="text-sm text-slate-500 font-mono">Belum ada pengumuman saat ini.</p>
             </div>
         @endif
     </div>
@@ -321,13 +321,13 @@
         <!-- Section Header -->
         <div class="flex flex-col md:flex-row md:items-end justify-between mb-8 pb-4 border-b border-slate-200 gap-4">
             <div>
-                <span class="text-xs font-mono font-bold uppercase tracking-wider text-amber-600">02 // WAKTU & KEGIATAN</span>
+                <span class="text-xs font-mono font-bold uppercase tracking-wider text-amber-600">02 // AGENDA ACARA</span>
                 <h2 class="text-2xl sm:text-3xl font-black text-slate-950 tracking-tight mt-1">
-                    Agenda & Event Kalender Sekolah
+                    Jadwal & Kegiatan Sekolah
                 </h2>
             </div>
             <a href="{{ route('event.index') }}" class="inline-flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-wider text-blue-700 hover:text-blue-900">
-                <span>Lihat Seluruh Kalender</span>
+                <span>Lihat Semua Jadwal</span>
                 <span>&rarr;</span>
             </a>
         </div>
@@ -342,7 +342,7 @@
                     <div class="lg:col-span-6 space-y-3">
                         <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500/10 text-amber-400 font-mono text-[11px] font-bold uppercase tracking-wider border border-amber-500/30">
                             <span class="w-1.5 h-1.5 rounded-full bg-amber-400 animate-ping"></span>
-                            <span>EVENT TERDEKAT MENDATANG</span>
+                            <span>ACARA TERDEKAT</span>
                         </div>
                         <h3 class="text-xl sm:text-2xl font-black text-white tracking-tight">
                             <a href="{{ route('event.show', $nearestEvent->slug) }}" class="hover:text-amber-400 transition-colors">
@@ -398,7 +398,7 @@
                                     <span class="text-slate-300">•</span>
                                     <span class="text-slate-600 font-semibold">📍 {{ $event->location }}</span>
                                     <span class="text-slate-300">•</span>
-                                    <span class="text-blue-700 font-semibold">PIC: {{ $event->person_in_charge }}</span>
+                                    <span class="text-blue-700 font-semibold">Penanggung Jawab: {{ $event->person_in_charge }}</span>
                                 </div>
                                 <h4 class="text-base font-bold text-slate-900 truncate">
                                     <a href="{{ route('event.show', $event->slug) }}" class="group-hover:text-blue-700 transition-colors">
@@ -425,7 +425,7 @@
                                 </span>
                             @endif
 
-                            <a href="{{ route('event.show', $event->slug) }}" class="p-2.5 text-slate-500 hover:text-amber-600 border border-slate-200 rounded-xl hover:bg-white hover:border-amber-300 transition-all shadow-2xs" title="Rincian Agenda">
+                            <a href="{{ route('event.show', $event->slug) }}" class="p-2.5 text-slate-500 hover:text-amber-600 border border-slate-200 rounded-xl hover:bg-white hover:border-amber-300 transition-all shadow-2xs" title="Lihat Rincian Acara">
                                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
                                 </svg>
@@ -436,7 +436,7 @@
             </div>
         @else
             <div class="p-12 rounded-2xl bg-slate-50 border border-slate-200 text-center">
-                <p class="text-sm text-slate-500 font-mono">Belum ada agenda kegiatan mendatang.</p>
+                <p class="text-sm text-slate-500 font-mono">Belum ada jadwal acara mendatang.</p>
             </div>
         @endif
     </div>
@@ -448,13 +448,13 @@
         <!-- Section Header -->
         <div class="flex flex-col md:flex-row md:items-end justify-between mb-10 pb-4 border-b border-slate-200 gap-4">
             <div>
-                <span class="text-xs font-mono font-bold uppercase tracking-wider text-blue-700">03 // PUBLIKASI & LIPUTAN</span>
+                <span class="text-xs font-mono font-bold uppercase tracking-wider text-blue-700">03 // BERITA SEKOLAH</span>
                 <h2 class="text-2xl sm:text-3xl font-black text-slate-950 tracking-tight mt-1">
-                    Warta Kejuruan & Inovasi Sekolah
+                    Berita & Cerita Kegiatan Sekolah
                 </h2>
             </div>
             <a href="{{ route('berita.index') }}" class="inline-flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-wider text-blue-700 hover:text-blue-900">
-                <span>Seluruh Artikel Warta</span>
+                <span>Lihat Semua Berita</span>
                 <span>&rarr;</span>
             </a>
         </div>
@@ -492,7 +492,7 @@
                             </div>
 
                             <div class="pt-4 border-t border-slate-100 flex items-center justify-between">
-                                <span class="text-xs font-mono text-slate-400">Liputan SMKN 1 Ciomas</span>
+                                <span class="text-xs font-mono text-slate-400">Kabar SMKN 1 Ciomas</span>
                                 <a href="{{ route('berita.show', $mainArticle->slug) }}" class="inline-flex items-center gap-1.5 text-xs font-mono font-bold uppercase text-blue-700 hover:text-blue-900">
                                     <span>BACA SELENGKAPNYA</span>
                                     <span>&rarr;</span>
@@ -512,7 +512,7 @@
 
                             <div class="space-y-1.5 flex-1 min-w-0">
                                 <div class="flex items-center gap-2 text-[10px] font-mono text-slate-500">
-                                    <span class="font-bold text-blue-700 uppercase">{{ $item->category->name ?? 'Warta' }}</span>
+                                    <span class="font-bold text-blue-700 uppercase">{{ $item->category->name ?? 'Berita' }}</span>
                                     <span>•</span>
                                     <span>{{ $item->published_at->format('d M Y') }}</span>
                                 </div>
@@ -528,24 +528,24 @@
                         </div>
                     @empty
                         <div class="p-8 rounded-xl bg-white border border-slate-200 text-center text-xs text-slate-500 font-mono">
-                            Belum ada artikel warta lainnya.
+                            Belum ada berita lainnya.
                         </div>
                     @endforelse
 
                     <div class="p-5 rounded-xl bg-slate-100 border border-slate-300 flex items-center justify-between">
                         <div>
-                            <span class="block text-xs font-mono font-bold text-slate-900 uppercase">Saluran Media & Redaksi</span>
-                            <span class="block text-xs text-slate-500 mt-0.5">Kontribusi artikel dan liputan siswa SMKN 1 Ciomas</span>
+                            <span class="block text-xs font-mono font-bold text-slate-900 uppercase">Kabar Sekolah</span>
+                            <span class="block text-xs text-slate-500 mt-0.5">Informasi kegiatan dan cerita seru dari warga sekolah</span>
                         </div>
                         <a href="{{ route('berita.index') }}" class="px-3 py-1.5 rounded bg-slate-900 text-white text-xs font-mono font-bold hover:bg-slate-800 transition-colors">
-                            Semua Warta &rarr;
+                            Semua Berita &rarr;
                         </a>
                     </div>
                 </div>
             </div>
         @else
             <div class="p-12 rounded-xl bg-white border border-slate-200 text-center">
-                <p class="text-sm text-slate-500 font-mono">Belum ada warta berita yang diterbitkan.</p>
+                <p class="text-sm text-slate-500 font-mono">Belum ada berita saat ini.</p>
             </div>
         @endif
     </div>
@@ -557,13 +557,13 @@
         <!-- Section Header -->
         <div class="flex flex-col md:flex-row md:items-end justify-between mb-10 pb-4 border-b border-slate-200 gap-4">
             <div>
-                <span class="text-xs font-mono font-bold uppercase tracking-wider text-emerald-700">04 // REKAM JEJAK JUARA</span>
+                <span class="text-xs font-mono font-bold uppercase tracking-wider text-emerald-700">04 // PRESTASI SISWA</span>
                 <h2 class="text-2xl sm:text-3xl font-black text-slate-950 tracking-tight mt-1">
-                    Galeri Prestasi & Capaian Vokasi Siswa
+                    Prestasi Membanggakan Siswa
                 </h2>
             </div>
             <a href="{{ route('prestasi.index') }}" class="inline-flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-wider text-blue-700 hover:text-blue-900">
-                <span>Daftar Penghargaan Lengkap</span>
+                <span>Lihat Semua Prestasi</span>
                 <span>&rarr;</span>
             </a>
         </div>
@@ -597,7 +597,7 @@
                                 <svg class="w-3 h-3 text-emerald-600" fill="currentColor" viewBox="0 0 20 20">
                                     <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
                                 </svg>
-                                <span>TERVERIFIKASI</span>
+                                <span>RESMI</span>
                             </span>
                         </div>
                     </div>
@@ -605,7 +605,7 @@
             </div>
         @else
             <div class="p-12 rounded-2xl bg-slate-50 border border-slate-200 text-center">
-                <p class="text-sm text-slate-500 font-mono">Belum ada data prestasi yang ditampilkan.</p>
+                <p class="text-sm text-slate-500 font-mono">Belum ada data prestasi saat ini.</p>
             </div>
         @endif
     </div>
@@ -623,13 +623,13 @@
                 <div class="lg:col-span-8 space-y-4">
                     <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-blue-900/60 text-blue-300 font-mono text-[11px] font-bold uppercase tracking-wider border border-blue-700/60">
                         <span class="w-1.5 h-1.5 rounded-full bg-blue-400 animate-pulse"></span>
-                        <span>LAYANAN INFORMASI TERPADU SATU PINTU</span>
+                        <span>PUSAT INFORMASI & BANTUAN</span>
                     </span>
                     <h2 class="text-2xl sm:text-3xl lg:text-4xl font-black text-white tracking-tight">
-                        Butuh Informasi Khusus Terkait SMKN 1 Ciomas?
+                        Ada yang Ingin Ditanyakan Seputar SMKN 1 Ciomas?
                     </h2>
                     <p class="text-sm text-slate-300 leading-relaxed max-w-2xl font-normal">
-                        Dapatkan informasi lengkap seputar kurikulum vokasi kejuruan, Bursa Kerja Khusus (BKK), penerimaan peserta didik baru (PPDB), jadwal Uji Kompetensi Keahlian (UKK), atau kemitraan industri.
+                        Kalian bisa mencari tahu info pendaftaran siswa baru (PPDB), lowongan kerja dan magang (BKK), jadwal ujian kejuruan, atau kegiatan sekolah lainnya.
                     </p>
                     <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2">
                         <div class="p-3 rounded-xl bg-slate-900/80 border border-slate-800 backdrop-blur-sm flex items-center gap-2.5 text-xs font-mono text-slate-300">
@@ -649,10 +649,10 @@
 
                 <div class="lg:col-span-4 flex flex-col sm:flex-row lg:flex-col gap-3.5 justify-center">
                     <a href="{{ route('pengumuman.index') }}" class="px-6 py-3.5 rounded-xl bg-white hover:bg-slate-100 text-slate-950 font-mono text-xs font-bold uppercase tracking-wider text-center transition-all shadow-lg hover:shadow-xl">
-                        Cari Arsip Pengumuman &rarr;
+                        Lihat Pengumuman &rarr;
                     </a>
                     <a href="{{ route('event.index') }}" class="px-6 py-3.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-mono text-xs font-bold uppercase tracking-wider text-center transition-all shadow-lg hover:shadow-xl shadow-blue-600/30">
-                        Lihat Agenda Kegiatan
+                        Lihat Jadwal Acara
                     </a>
                 </div>
             </div>

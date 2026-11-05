@@ -7,12 +7,12 @@
                 <svg class="w-3 h-3 text-slate-950" fill="currentColor" viewBox="0 0 20 20">
                     <path d="M11.3 1.046A1 1 0 0112 2v5h4a1 1 0 01.82 1.573l-7 10A1 1 0 018 18v-5H4a1 1 0 01-.82-1.573l7-10a1 1 0 011.12-.38z" />
                 </svg>
-                <span>WARTA TERKINI</span>
+                <span>KABAR TERBARU</span>
             </span>
         </div>
 
         <!-- Marquee Track (Running Text) -->
-        <div class="flex-1 overflow-hidden relative cursor-pointer py-1 select-none ticker-mask" title="Arahkan kursor untuk menjeda">
+        <div class="flex-1 overflow-hidden relative cursor-pointer py-1 select-none ticker-mask" title="Arahkan mouse atau sentuh untuk berhenti">
             <div class="ticker-track flex items-center">
                 <!-- Set 1 -->
                 <div class="flex items-center gap-8 shrink-0 pr-8">
@@ -24,12 +24,12 @@
                                 </span>
                             @endif
                             <span class="font-medium group-hover:underline text-slate-200 group-hover:text-amber-400">{{ $item->title }}</span>
-                            <span class="text-slate-500 font-mono text-[11px]">({{ $item->published_at ? $item->published_at->diffForHumans() : 'Terkini' }})</span>
+                            <span class="text-slate-500 font-mono text-[11px]">({{ $item->published_at ? $item->published_at->diffForHumans() : 'Baru' }})</span>
                         </a>
                         <span class="text-amber-500/70 select-none font-mono">✦</span>
                     @empty
                         <span class="text-slate-400 font-sans text-xs">
-                            Selamat datang di Portal SchoolNotice SMKN 1 Ciomas • Simak pengumuman, agenda kegiatan, warta berita, dan prestasi sekolah terbaru di sini.
+                            Selamat datang di website SMKN 1 Ciomas • Simak pengumuman penting, jadwal kegiatan, berita terkini, dan prestasi siswa di sini.
                         </span>
                         <span class="text-amber-500/70 select-none font-mono">✦</span>
                     @endforelse
@@ -45,12 +45,12 @@
                                 </span>
                             @endif
                             <span class="font-medium group-hover:underline text-slate-200 group-hover:text-amber-400">{{ $item->title }}</span>
-                            <span class="text-slate-500 font-mono text-[11px]">({{ $item->published_at ? $item->published_at->diffForHumans() : 'Terkini' }})</span>
+                            <span class="text-slate-500 font-mono text-[11px]">({{ $item->published_at ? $item->published_at->diffForHumans() : 'Baru' }})</span>
                         </a>
                         <span class="text-amber-500/70 select-none font-mono">✦</span>
                     @empty
                         <span class="text-slate-400 font-sans text-xs">
-                            Selamat datang di Portal SchoolNotice SMKN 1 Ciomas • Simak pengumuman, agenda kegiatan, warta berita, dan prestasi sekolah terbaru di sini.
+                            Selamat datang di website SMKN 1 Ciomas • Simak pengumuman penting, jadwal kegiatan, berita terkini, dan prestasi siswa di sini.
                         </span>
                         <span class="text-amber-500/70 select-none font-mono">✦</span>
                     @endforelse

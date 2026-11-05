@@ -1,15 +1,15 @@
 @extends('layouts.admin')
 
-@section('title', 'Tambah Event Baru')
-@section('page_title', 'Tambah Agenda Baru')
-@section('page_subtitle', 'Jadwalkan kegiatan, seminar, atau agenda kejuruan SMKN 1 CIOMAS')
+@section('title', 'Tambah Acara Baru')
+@section('page_title', 'Tambah Acara Baru')
+@section('page_subtitle', 'Jadwalkan kegiatan atau acara baru di sekolah')
 
 @section('content')
 <div class="space-y-6 max-w-4xl mx-auto font-sans">
     <!-- Header -->
     <div class="flex items-center justify-between">
         <div class="flex items-center gap-2 text-xs font-mono text-slate-500 uppercase tracking-wider">
-            <a href="{{ route('admin.event.index') }}" class="hover:text-cobalt-600 transition-colors">Event & Agenda</a>
+            <a href="{{ route('admin.event.index') }}" class="hover:text-cobalt-600 transition-colors">Acara & Agenda</a>
             <span>/</span>
             <span class="text-cobalt-600 font-bold">Buat Baru</span>
         </div>
@@ -20,7 +20,7 @@
 
     @if ($errors->any())
         <div class="p-4 rounded-xl bg-rose-50 border border-rose-200 text-rose-800 text-xs font-mono">
-            <div class="font-bold mb-1 uppercase tracking-wider">Harap periksa kesalahan input:</div>
+            <div class="font-bold mb-1 uppercase tracking-wider">Ada data yang perlu diperbaiki:</div>
             <ul class="list-disc list-inside space-y-0.5 text-rose-700 font-sans">
                 @foreach ($errors->all() as $error)
                     <li>{{ $error }}</li>
@@ -36,9 +36,9 @@
             <!-- Judul Event -->
             <div>
                 <label for="title" class="block text-xs font-mono font-bold uppercase tracking-wider text-slate-700 mb-1.5">
-                    Nama Event / Kegiatan <span class="text-rose-500">*</span>
+                    Nama Acara / Kegiatan <span class="text-rose-500">*</span>
                 </label>
-                <input type="text" name="title" id="title" value="{{ old('title') }}" required placeholder="Contoh: Gelar Karya Vokasi & Expo Teknologi 2026" class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-lg text-xs font-sans focus:outline-none focus:ring-1 focus:ring-cobalt-500 focus:border-cobalt-500 focus:bg-white transition-all">
+                <input type="text" name="title" id="title" value="{{ old('title') }}" required placeholder="Contoh: Gelar Karya Siswa & Pameran Kejuruan" class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-lg text-xs font-sans focus:outline-none focus:ring-1 focus:ring-cobalt-500 focus:border-cobalt-500 focus:bg-white transition-all">
                 @error('title') <p class="text-xs font-mono text-rose-500 mt-1">{{ $message }}</p> @enderror
             </div>
 
@@ -73,17 +73,17 @@
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
                     <label for="location" class="block text-xs font-mono font-bold uppercase tracking-wider text-slate-700 mb-1.5">
-                        Lokasi / Tempat Acara <span class="text-rose-500">*</span>
+                        Tempat / Lokasi Acara <span class="text-rose-500">*</span>
                     </label>
-                    <input type="text" name="location" id="location" value="{{ old('location') }}" required placeholder="Contoh: Bengkel Praktik & Aula Graha Widya" class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-lg text-xs font-sans focus:outline-none focus:ring-1 focus:ring-cobalt-500 focus:border-cobalt-500 focus:bg-white transition-all">
+                    <input type="text" name="location" id="location" value="{{ old('location') }}" required placeholder="Contoh: Aula SMKN 1 Ciomas" class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-lg text-xs font-sans focus:outline-none focus:ring-1 focus:ring-cobalt-500 focus:border-cobalt-500 focus:bg-white transition-all">
                     @error('location') <p class="text-xs font-mono text-rose-500 mt-1">{{ $message }}</p> @enderror
                 </div>
 
                 <div>
                     <label for="person_in_charge" class="block text-xs font-mono font-bold uppercase tracking-wider text-slate-700 mb-1.5">
-                        Penanggung Jawab / PIC <span class="text-rose-500">*</span>
+                        Penanggung Jawab <span class="text-rose-500">*</span>
                     </label>
-                    <input type="text" name="person_in_charge" id="person_in_charge" value="{{ old('person_in_charge') }}" required placeholder="Contoh: Tim Humas & Hubin SMKN 1 Ciomas" class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-lg text-xs font-sans focus:outline-none focus:ring-1 focus:ring-cobalt-500 focus:border-cobalt-500 focus:bg-white transition-all">
+                    <input type="text" name="person_in_charge" id="person_in_charge" value="{{ old('person_in_charge') }}" required placeholder="Contoh: Humas SMKN 1 Ciomas" class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-lg text-xs font-sans focus:outline-none focus:ring-1 focus:ring-cobalt-500 focus:border-cobalt-500 focus:bg-white transition-all">
                     @error('person_in_charge') <p class="text-xs font-mono text-rose-500 mt-1">{{ $message }}</p> @enderror
                 </div>
             </div>
@@ -91,12 +91,12 @@
             <!-- Status Event -->
             <div>
                 <label for="status" class="block text-xs font-mono font-bold uppercase tracking-wider text-slate-700 mb-1.5">
-                    Status Agenda <span class="text-rose-500">*</span>
+                    Status Acara <span class="text-rose-500">*</span>
                 </label>
                 <select name="status" id="status" required class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-lg text-xs font-sans focus:outline-none focus:ring-1 focus:ring-cobalt-500 focus:border-cobalt-500 focus:bg-white transition-all text-slate-700">
-                    <option value="upcoming" {{ old('status', 'upcoming') === 'upcoming' ? 'selected' : '' }}>Akan Datang (Upcoming - Tampil di Countdown Timer)</option>
-                    <option value="ongoing" {{ old('status') === 'ongoing' ? 'selected' : '' }}>Sedang Berlangsung (Ongoing)</option>
-                    <option value="finished" {{ old('status') === 'finished' ? 'selected' : '' }}>Selesai (Finished)</option>
+                    <option value="upcoming" {{ old('status', 'upcoming') === 'upcoming' ? 'selected' : '' }}>Akan Datang (Tampil di Hitung Mundur)</option>
+                    <option value="ongoing" {{ old('status') === 'ongoing' ? 'selected' : '' }}>Sedang Berlangsung</option>
+                    <option value="finished" {{ old('status') === 'finished' ? 'selected' : '' }}>Sudah Selesai</option>
                 </select>
                 @error('status') <p class="text-xs font-mono text-rose-500 mt-1">{{ $message }}</p> @enderror
             </div>
@@ -104,7 +104,7 @@
             <!-- Upload Poster Gambar -->
             <div>
                 <label class="block text-xs font-mono font-bold uppercase tracking-wider text-slate-700 mb-1.5">
-                    Poster / Banner Event <span class="text-slate-400 lowercase font-normal">(opsional, maks. 3MB)</span>
+                    Foto / Poster Acara <span class="text-slate-400 lowercase font-normal">(opsional, maks. 3MB)</span>
                 </label>
                 <div class="mt-1 flex justify-center px-6 pt-5 pb-6 border-2 border-slate-200 border-dashed rounded-xl hover:border-cobalt-400 transition-colors bg-slate-50/50">
                     <div class="space-y-2 text-center">
@@ -113,7 +113,7 @@
                         </svg>
                         <div class="flex text-xs text-slate-600 justify-center">
                             <label for="image" class="relative cursor-pointer bg-white rounded-md px-3 py-1 font-mono font-semibold text-cobalt-600 hover:text-cobalt-500 focus-within:outline-none shadow-sm border border-slate-200">
-                                <span>Pilih Berkas Poster</span>
+                                <span>Pilih Foto / Poster</span>
                                 <input id="image" name="image" type="file" accept="image/*" data-preview-target="event-preview-box" class="sr-only">
                             </label>
                         </div>
@@ -123,7 +123,7 @@
 
                 <!-- Preview Box -->
                 <div id="event-preview-box" class="hidden mt-4 p-3 rounded-xl bg-slate-50 border border-slate-200">
-                    <div class="text-xs font-mono font-semibold text-slate-500 mb-2">Pratinjau Poster Terpilih:</div>
+                    <div class="text-xs font-mono font-semibold text-slate-500 mb-2">Pratinjau Foto:</div>
                     <img src="" alt="Pratinjau" class="w-full max-h-64 object-cover rounded-lg border border-slate-200">
                 </div>
                 @error('image') <p class="text-xs font-mono text-rose-500 mt-1">{{ $message }}</p> @enderror
@@ -132,9 +132,9 @@
             <!-- Deskripsi Event -->
             <div>
                 <label for="description" class="block text-xs font-mono font-bold uppercase tracking-wider text-slate-700 mb-1.5">
-                    Deskripsi & Agenda Lengkap <span class="text-rose-500">*</span>
+                    Deskripsi Acara Lengkap <span class="text-rose-500">*</span>
                 </label>
-                <textarea name="description" id="description" rows="8" required placeholder="Tuliskan susunan rundown acara, syarat registrasi, dan panduan lainnya..." class="w-full px-3.5 py-3 bg-slate-50 border border-slate-200 rounded-lg text-xs font-sans focus:outline-none focus:ring-1 focus:ring-cobalt-500 focus:border-cobalt-500 focus:bg-white transition-all leading-relaxed">{{ old('description') }}</textarea>
+                <textarea name="description" id="description" rows="8" required placeholder="Tuliskan jadwal susunan acara, syarat pendaftaran, dan informasi lainnya..." class="w-full px-3.5 py-3 bg-slate-50 border border-slate-200 rounded-lg text-xs font-sans focus:outline-none focus:ring-1 focus:ring-cobalt-500 focus:border-cobalt-500 focus:bg-white transition-all leading-relaxed">{{ old('description') }}</textarea>
                 @error('description') <p class="text-xs font-mono text-rose-500 mt-1">{{ $message }}</p> @enderror
             </div>
         </div>
@@ -142,10 +142,10 @@
         <!-- Action Buttons -->
         <div class="flex items-center justify-end gap-3">
             <a href="{{ route('admin.event.index') }}" class="px-4 py-2 rounded-lg border border-slate-300 text-xs font-mono font-semibold uppercase tracking-wider text-slate-600 hover:bg-slate-50 transition-colors">
-                Batalkan
+                Batal
             </a>
             <button type="submit" class="px-5 py-2 rounded-lg bg-cobalt-600 hover:bg-cobalt-500 text-white text-xs font-mono font-bold uppercase tracking-wider shadow-sm transition-all">
-                Simpan Agenda
+                Simpan Acara
             </button>
         </div>
     </form>

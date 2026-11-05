@@ -1,19 +1,19 @@
 @extends('layouts.app')
 
 @section('title', 'Kabar & Berita Sekolah')
-@section('meta_description', 'Portal warta berita resmi seputar prestasi, inovasi pembelajaran, dan kegiatan siswa SMKN 1 CIOMAS.')
+@section('meta_description', 'Berita terbaru seputar prestasi, kegiatan belajar, dan cerita siswa di SMKN 1 Ciomas.')
 
 @section('content')
-<!-- Technical Header Section -->
+<!-- Header Section -->
 <div class="bg-white border-b border-slate-200 py-12 lg:py-16 bg-tech-grid">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="max-w-3xl space-y-2">
-            <span class="text-xs font-mono font-bold uppercase tracking-wider text-blue-700">03 // WARTA & DOKUMENTASI</span>
+            <span class="text-xs font-mono font-bold uppercase tracking-wider text-blue-700">03 // BERITA SEKOLAH</span>
             <h1 class="text-3xl sm:text-4xl font-black text-slate-950 tracking-tight">
-                Kabar Kejuruan & Warta Sekolah
+                Kabar & Berita SMKN 1 Ciomas
             </h1>
             <p class="text-base text-slate-600 leading-relaxed font-normal">
-                Liputan terkini seputar inovasi karya siswa, kemitraan dunia usaha & dunia industri (DUDI), fasilitas bengkel praktik, dan kegiatan kampus SMKN 1 Ciomas.
+                Cerita dan liputan terbaru seputar kegiatan siswa, prestasi, kemitraan industri, dan aktivitas sekolah.
             </p>
         </div>
 
@@ -25,7 +25,7 @@
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
                     </svg>
                 </div>
-                <input type="text" name="q" value="{{ $search }}" placeholder="Cari topik artikel, riset teknologi, atau nama narasumber..." class="w-full pl-10 pr-4 py-2.5 rounded-lg text-sm bg-white border border-slate-300 focus:border-blue-700 outline-none font-sans">
+                <input type="text" name="q" value="{{ $search }}" placeholder="Cari berita atau topik yang diinginkan..." class="w-full pl-10 pr-4 py-2.5 rounded-lg text-sm bg-white border border-slate-300 focus:border-blue-700 outline-none font-sans">
             </div>
 
             <div class="w-full md:w-64">
@@ -40,7 +40,7 @@
             </div>
 
             <button type="submit" class="px-5 py-2.5 rounded-lg text-xs font-mono font-bold uppercase tracking-wider text-white bg-slate-950 hover:bg-blue-700 transition-colors flex items-center justify-center shrink-0">
-                Filter Warta
+                Cari Berita
             </button>
             @if ($search || $categoryId)
                 <a href="{{ route('berita.index') }}" class="px-4 py-2.5 rounded-lg text-xs font-mono font-bold uppercase tracking-wider text-slate-600 hover:bg-slate-200 border border-slate-300 transition-colors flex items-center justify-center shrink-0">
@@ -63,7 +63,7 @@
                     <div class="lg:col-span-6 space-y-3">
                         <div class="flex items-center gap-2 text-xs font-mono text-slate-500">
                             <span class="px-2.5 py-0.5 rounded bg-blue-700 text-white font-bold uppercase text-[10px]">
-                                {{ $featured->category->name ?? 'Sorotan Utama' }}
+                                {{ $featured->category->name ?? 'Berita Utama' }}
                             </span>
                             <span>•</span>
                             <span>{{ $featured->published_at->format('d M Y') }}</span>
@@ -83,7 +83,7 @@
 
                         <div class="pt-3">
                             <a href="{{ route('berita.show', $featured->slug) }}" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg text-xs font-mono font-bold uppercase text-white bg-slate-950 hover:bg-blue-700 transition-colors">
-                                <span>BACA LIPUTAN LENGKAP</span>
+                                <span>BACA SELENGKAPNYA</span>
                                 <span>&rarr;</span>
                             </a>
                         </div>
@@ -105,7 +105,7 @@
                             <div class="h-48 w-full rounded-lg overflow-hidden bg-slate-100 border border-slate-200 relative">
                                 <img src="{{ $item->image_url }}" alt="{{ $item->title }}" class="w-full h-full object-cover">
                                 <span class="absolute top-2.5 left-2.5 px-2 py-0.5 rounded font-mono text-[10px] font-bold uppercase tracking-wider bg-slate-950 text-white">
-                                    {{ $item->category->name ?? 'Warta' }}
+                                    {{ $item->category->name ?? 'Berita' }}
                                 </span>
                             </div>
 
@@ -148,13 +148,13 @@
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 20H5a2 2 0 01-2-2V6a2 2 0 012-2h10a2 2 0 012 2v1m2 13a2 2 0 01-2-2V7m2 13a2 2 0 002-2V9a2 2 0 00-2-2h-2m-4-3H9M7 16h6M7 8h6v4H7V8z" />
                     </svg>
                 </div>
-                <h3 class="text-base font-bold text-slate-900">Tidak ada artikel berita ditemukan</h3>
+                <h3 class="text-base font-bold text-slate-900">Tidak ada berita yang ditemukan</h3>
                 <p class="text-xs text-slate-500 mt-1 max-w-sm mx-auto font-mono">
-                    Belum ada publikasi berita yang sesuai dengan pencarian atau filter kategori Anda.
+                    Belum ada berita yang sesuai dengan kata kunci atau kategori yang dipilih.
                 </p>
                 <div class="mt-4">
                     <a href="{{ route('berita.index') }}" class="px-4 py-2 rounded-lg bg-slate-900 text-white text-xs font-mono font-bold hover:bg-slate-800 transition-colors">
-                        Reset Filter
+                        Tampilkan Semua Berita
                     </a>
                 </div>
             </div>

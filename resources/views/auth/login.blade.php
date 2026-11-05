@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Login Administrator')
+@section('title', 'Login Admin')
 @section('hide_navbar', true)
 @section('hide_footer', true)
 
@@ -20,7 +20,7 @@
             </a>
             <div class="flex items-center gap-2 text-[11px] font-mono text-slate-500">
                 <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
-                <span>SECURITY GATE</span>
+                <span>HALAMAN MASUK</span>
             </div>
         </div>
 
@@ -35,13 +35,13 @@
                     <img src="{{ asset('images/logoskanic2.png') }}" alt="Logo SMKN 1 Ciomas" class="w-full h-full object-contain">
                 </div>
                 <span class="inline-block px-2.5 py-0.5 rounded-xs bg-tech-950 border border-tech-800 text-[10px] font-mono font-bold uppercase tracking-wider text-amber-400 mb-2">
-                    SMKN 1 CIOMAS • SECURITY GATE
+                    SMKN 1 CIOMAS • MASUK ADMIN
                 </span>
                 <h2 class="text-xl sm:text-2xl font-black text-white tracking-tight font-sans">
-                    Admin Console Login
+                    Masuk ke Akun Admin
                 </h2>
                 <p class="text-xs text-slate-400 mt-1 font-sans">
-                    Otorisasi akses panel pengelolaan data & warta sekolah
+                    Silakan masuk untuk mengelola pengumuman, agenda acara, dan berita sekolah
                 </p>
             </div>
 
@@ -52,7 +52,7 @@
                 <!-- Email Input -->
                 <div>
                     <label for="email" class="block text-xs font-mono font-bold text-slate-300 uppercase tracking-wider mb-1.5">
-                        Alamat Email Akun
+                        Alamat Email
                     </label>
                     <div class="relative">
                         <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-500">
@@ -71,7 +71,7 @@
                 <!-- Password Input -->
                 <div>
                     <label for="password" class="block text-xs font-mono font-bold text-slate-300 uppercase tracking-wider mb-1.5">
-                        Kata Sandi Autentikasi
+                        Kata Sandi
                     </label>
                     <div class="relative">
                         <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-500">
@@ -91,21 +91,21 @@
                 <div class="flex items-center justify-between pt-1">
                     <label class="flex items-center gap-2 cursor-pointer">
                         <input type="checkbox" name="remember" class="w-4 h-4 rounded-xs bg-tech-950 border-tech-800 text-amber-500 focus:ring-amber-500">
-                        <span class="text-xs font-sans text-slate-400">Ingat sesi kredensial</span>
+                        <span class="text-xs font-sans text-slate-400">Ingat saya di perangkat ini</span>
                     </label>
                 </div>
 
                 <!-- Submit Button -->
                 <button type="submit" class="w-full py-2.5 px-4 rounded-lg text-xs sm:text-sm font-mono font-bold uppercase tracking-wider text-tech-950 bg-amber-500 hover:bg-amber-400 shadow-sm transition-all duration-200">
-                    Masuk ke Dashboard &rarr;
+                    Masuk Sekarang &rarr;
                 </button>
             </form>
 
             <!-- Quick Demo Credential Helper -->
             <div class="mt-6 p-3 rounded-lg bg-tech-950 border border-tech-800 text-[11px] font-mono text-slate-400">
-                <span class="block font-bold text-amber-400 uppercase tracking-wide">Kredensial Default (Testing):</span>
+                <span class="block font-bold text-amber-400 uppercase tracking-wide">Akun Uji Coba (Demo):</span>
                 <span class="block text-slate-300 mt-1">Email: <span class="text-white">admin@schoolnotice.test</span></span>
-                <span class="block text-slate-300">Password: <span class="text-white">password</span></span>
+                <span class="block text-slate-300">Kata Sandi: <span class="text-white">password</span></span>
             </div>
 
             <!-- Back to Home Button -->
@@ -114,7 +114,7 @@
                     <svg class="w-4 h-4 text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
                     </svg>
-                    <span>Kembali ke Halaman Beranda</span>
+                    <span>Kembali ke Beranda</span>
                 </a>
             </div>
         </div>

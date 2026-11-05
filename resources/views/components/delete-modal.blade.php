@@ -12,11 +12,11 @@
 
         <div class="text-center">
             <span class="inline-block px-2.5 py-0.5 rounded-xs bg-rose-50 text-rose-700 border border-rose-200 text-[10px] font-mono font-bold uppercase tracking-wider mb-2">
-                PERINGATAN SISTEM
+                PERINGATAN
             </span>
-            <h3 class="text-lg font-bold text-slate-900">Konfirmasi Penghapusan Data</h3>
+            <h3 class="text-lg font-bold text-slate-900">Hapus Data Ini?</h3>
             <p class="text-xs text-slate-600 mt-2 leading-relaxed font-sans">
-                Apakah Anda yakin ingin menghapus data <span id="delete-modal-item-name" class="font-mono font-bold text-slate-900"></span>? Data yang dihapus tidak dapat dipulihkan kembali.
+                Apakah Anda yakin ingin menghapus <span id="delete-modal-item-name" class="font-mono font-bold text-slate-900"></span>? Data yang sudah dihapus tidak bisa dikembalikan.
             </p>
         </div>
 
@@ -24,10 +24,10 @@
             @csrf
             @method('DELETE')
             <button type="button" class="delete-modal-close flex-1 py-2 px-4 rounded-lg border border-slate-300 text-xs font-mono font-semibold uppercase tracking-wider text-slate-700 hover:bg-slate-50 transition-colors">
-                Batalkan
+                Batal
             </button>
             <button type="submit" class="flex-1 py-2 px-4 rounded-lg bg-rose-600 hover:bg-rose-700 text-xs font-mono font-bold uppercase tracking-wider text-white shadow-sm transition-all">
-                Ya, Hapus Data
+                Ya, Hapus
             </button>
         </form>
     </div>

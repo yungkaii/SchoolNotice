@@ -1,10 +1,10 @@
 @extends('layouts.app')
 
-@section('title', 'Galeri Prestasi Siswa')
-@section('meta_description', 'Rekam jejak torehan prestasi gemilang dan medali kejuaraan siswa SMKN 1 CIOMAS di tingkat kota, provinsi, nasional, hingga internasional.')
+@section('title', 'Prestasi Siswa')
+@section('meta_description', 'Daftar prestasi, juara, dan medali yang diraih oleh siswa-siswi SMKN 1 Ciomas di berbagai kompetisi.')
 
 @section('content')
-<!-- Technical Header Section -->
+<!-- Header Section -->
 <div class="relative bg-tech-950 text-white border-b border-tech-800 bg-tech-grid-dark pt-12 pb-16 overflow-hidden">
     <div class="absolute inset-0 bg-gradient-to-b from-tech-950/70 via-tech-950/90 to-tech-950 pointer-events-none"></div>
 
@@ -14,19 +14,19 @@
             <span class="inline-block w-2 h-2 bg-amber-500 rounded-xs"></span>
             <span>SMKN 1 CIOMAS</span>
             <span>/</span>
-            <span class="text-amber-400">HALL OF FAME & PRESTASI SISWA</span>
+            <span class="text-amber-400">PRESTASI & JUARA SISWA</span>
         </div>
 
         <div class="max-w-3xl">
             <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-white leading-tight font-sans">
-                Galeri Prestasi & Juara Vokasi
+                Prestasi & Juara Siswa
             </h1>
             <p class="text-sm sm:text-base text-slate-300 mt-3 leading-relaxed">
-                Torehan medali, piala kejuaraan teknologi, LKS, riset inovasi, dan prestasi kejuaraan karya cipta siswa-siswi terampil SMKN 1 CIOMAS di kancah daerah hingga dunia.
+                Daftar piala, medali, dan penghargaan yang berhasil diraih siswa-siswi SMKN 1 Ciomas mulai dari tingkat kota, provinsi, nasional, hingga internasional.
             </p>
         </div>
 
-        <!-- 4-Tile Telemetry Stats Console -->
+        <!-- 4-Tile Stats Console -->
         <div class="mt-8 grid grid-cols-2 sm:grid-cols-4 gap-3.5 sm:gap-4">
             <!-- Total Prestasi -->
             <div class="p-4 rounded-xl bg-tech-900/90 border border-tech-800 backdrop-blur-md relative overflow-hidden group">
@@ -35,7 +35,7 @@
                     <span class="text-2xl sm:text-3xl font-mono font-black text-white tracking-tight">{{ $stats['total'] }}</span>
                     <span class="text-xs font-mono text-amber-400 font-semibold">TOTAL</span>
                 </div>
-                <span class="block text-xs font-medium text-slate-400 mt-1 uppercase tracking-wide">Torehan Kejuaraan</span>
+                <span class="block text-xs font-medium text-slate-400 mt-1 uppercase tracking-wide">Total Prestasi</span>
             </div>
 
             <!-- Internasional -->
@@ -43,7 +43,7 @@
                 <div class="absolute top-0 left-0 right-0 h-1 bg-purple-500"></div>
                 <div class="flex items-baseline justify-between">
                     <span class="text-2xl sm:text-3xl font-mono font-black text-purple-400 tracking-tight">{{ $stats['internasional'] }}</span>
-                    <span class="text-xs font-mono text-purple-400 font-semibold">GLOBAL</span>
+                    <span class="text-xs font-mono text-purple-400 font-semibold">DUNIA</span>
                 </div>
                 <span class="block text-xs font-medium text-slate-400 mt-1 uppercase tracking-wide">Tingkat Internasional</span>
             </div>
@@ -72,7 +72,7 @@
         <!-- Filter & Search Toolbar -->
         <div class="mt-8 pt-6 border-t border-tech-800/80 flex flex-col md:flex-row md:items-center justify-between gap-4">
             <!-- Level Filter Tabs -->
-            <div class="flex items-center gap-2 overflow-x-auto pb-2 md:pb-0 custom-scrollbar">
+            <div class="flex items-center gap-2 overflow-x-auto pb-2 md:pb-0 no-scrollbar">
                 <a href="{{ route('prestasi.index', ['q' => $search]) }}" class="px-3.5 py-1.5 rounded-lg text-xs font-mono uppercase tracking-wider font-semibold whitespace-nowrap transition-all {{ empty($level) ? 'bg-amber-500 text-tech-950 font-bold shadow-sm' : 'bg-tech-900 text-slate-300 hover:bg-tech-800 border border-tech-800' }}">
                     Semua Tingkat
                 </a>
@@ -87,7 +87,7 @@
             <form method="GET" action="{{ route('prestasi.index') }}" class="flex items-center gap-2">
                 <input type="hidden" name="level" value="{{ $level }}">
                 <div class="relative">
-                    <input type="text" name="q" value="{{ $search }}" placeholder="Cari nama siswa / kejuaraan..." class="w-full sm:w-64 pl-9 pr-3 py-2 rounded-lg text-xs font-sans bg-tech-900 border border-tech-800 text-white placeholder-slate-500 focus:border-amber-500 focus:ring-1 focus:ring-amber-500 outline-none transition-all">
+                    <input type="text" name="q" value="{{ $search }}" placeholder="Cari nama siswa atau nama lomba..." class="w-full sm:w-64 pl-9 pr-3 py-2 rounded-lg text-xs font-sans bg-tech-900 border border-tech-800 text-white placeholder-slate-500 focus:border-amber-500 focus:ring-1 focus:ring-amber-500 outline-none transition-all">
                     <svg class="w-4 h-4 text-slate-400 absolute left-3 top-2.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
                     </svg>
@@ -170,9 +170,9 @@
                     </svg>
                 </div>
                 <h3 class="text-base font-bold text-slate-900">Tidak ada data prestasi ditemukan</h3>
-                <p class="text-xs text-slate-500 mt-1 leading-relaxed">Coba sesuaikan kata kunci pencarian atau bersihkan filter tingkat lomba yang aktif.</p>
+                <p class="text-xs text-slate-500 mt-1 leading-relaxed">Belum ada data prestasi yang cocok dengan pencarian atau filter tingkat yang dipilih.</p>
                 <a href="{{ route('prestasi.index') }}" class="inline-block mt-4 px-4 py-2 rounded-lg text-xs font-mono uppercase font-bold text-tech-950 bg-amber-500 hover:bg-amber-400 transition-colors">
-                    Reset Filter
+                    Tampilkan Semua Prestasi
                 </a>
             </div>
         @endif

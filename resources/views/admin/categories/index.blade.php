@@ -1,16 +1,16 @@
 @extends('layouts.admin')
 
-@section('title', 'Kelola Kategori Konten')
-@section('page_title', 'Kategori Konten')
-@section('page_subtitle', 'Taksonomi klasifikasi informasi pengumuman dan warta berita sekolah')
+@section('title', 'Kelola Kategori')
+@section('page_title', 'Kelola Kategori')
+@section('page_subtitle', 'Pengelompokan untuk pengumuman dan berita sekolah')
 
 @section('content')
 <div class="space-y-6 max-w-5xl mx-auto font-sans">
     <!-- Header Section -->
     <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
-            <h2 class="text-xl font-bold text-slate-900 tracking-tight">Kategori Konten Terdaftar</h2>
-            <p class="text-xs text-slate-500 mt-0.5">Struktur taksonomi untuk pengorganisasian warta dan pengumuman</p>
+            <h2 class="text-xl font-bold text-slate-900 tracking-tight">Daftar Kategori</h2>
+            <p class="text-xs text-slate-500 mt-0.5">Kategori untuk mengelompokkan pengumuman dan berita sekolah</p>
         </div>
         <a href="{{ route('admin.kategori.create') }}" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 bg-amber-500 hover:bg-amber-400 text-tech-950 text-xs font-mono font-bold uppercase tracking-wider rounded-lg shadow-sm transition-all">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">

@@ -17,13 +17,13 @@
                 </div>
 
                 <p class="text-xs text-slate-400 leading-relaxed max-w-md">
-                    Portal publikasi informasi resmi, edaran kedinasan, agenda uji kompetensi, warta inovasi teknologi, dan rekam jejak prestasi kejuruan SMKN 1 CIOMAS. Menghadirkan keterbukaan informasi bagi siswa, pendidik, orang tua, dan mitra dunia industri (DUDI).
+                    Website resmi SMKN 1 Ciomas untuk menyajikan pengumuman, jadwal kegiatan, berita terkini, dan prestasi siswa bagi seluruh murid, guru, orang tua, dan masyarakat.
                 </p>
 
                 <div class="pt-2 flex flex-wrap gap-2 text-[11px] font-mono text-slate-400">
                     <span class="px-2 py-1 rounded bg-slate-900 border border-slate-800">NPSN: 20268412</span>
                     <span class="px-2 py-1 rounded bg-slate-900 border border-slate-800">STATUS: NEGERI</span>
-                    <span class="px-2 py-1 rounded bg-slate-900 border border-slate-800">AKREDITASI: A (UNGGUL)</span>
+                    <span class="px-2 py-1 rounded bg-slate-900 border border-slate-800">AKREDITASI: A (Sangat Baik)</span>
                 </div>
             </div>
 
@@ -31,7 +31,7 @@
             <div class="lg:col-span-3">
                 <h4 class="text-xs font-mono font-bold uppercase tracking-wider text-slate-200 mb-4 flex items-center gap-2">
                     <span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span>
-                    <span>Konsentrasi Keahlian</span>
+                    <span>Jurusan Keahlian</span>
                 </h4>
                 <ul class="space-y-2 text-xs text-slate-400 font-medium">
                     <li class="hover:text-white transition-colors">• Pengembangan Perangkat Lunak dan Gim (PPLG)</li>
@@ -46,14 +46,14 @@
             <div class="lg:col-span-2">
                 <h4 class="text-xs font-mono font-bold uppercase tracking-wider text-slate-200 mb-4 flex items-center gap-2">
                     <span class="w-1.5 h-1.5 rounded-full bg-blue-400"></span>
-                    <span>Kanal Utama</span>
+                    <span>Menu Halaman</span>
                 </h4>
                 <ul class="space-y-2 text-xs text-slate-400 font-medium">
                     <li><a href="{{ route('home') }}" class="hover:text-white transition-colors">Beranda</a></li>
-                    <li><a href="{{ route('pengumuman.index') }}" class="hover:text-white transition-colors">Pengumuman Resmi</a></li>
-                    <li><a href="{{ route('event.index') }}" class="hover:text-white transition-colors">Kalender Agenda</a></li>
-                    <li><a href="{{ route('berita.index') }}" class="hover:text-white transition-colors">Warta Sekolah</a></li>
-                    <li><a href="{{ route('prestasi.index') }}" class="hover:text-white transition-colors">Galeri Juara</a></li>
+                    <li><a href="{{ route('pengumuman.index') }}" class="hover:text-white transition-colors">Pengumuman</a></li>
+                    <li><a href="{{ route('event.index') }}" class="hover:text-white transition-colors">Agenda Acara</a></li>
+                    <li><a href="{{ route('berita.index') }}" class="hover:text-white transition-colors">Berita Sekolah</a></li>
+                    <li><a href="{{ route('prestasi.index') }}" class="hover:text-white transition-colors">Prestasi Siswa</a></li>
                 </ul>
             </div>
 
@@ -61,7 +61,7 @@
             <div class="lg:col-span-2">
                 <h4 class="text-xs font-mono font-bold uppercase tracking-wider text-slate-200 mb-4 flex items-center gap-2">
                     <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
-                    <span>Sekretariat</span>
+                    <span>Kontak Sekolah</span>
                 </h4>
                 <div class="space-y-2.5 text-xs text-slate-400 leading-relaxed">
                     <p>
@@ -74,7 +74,7 @@
                     </p>
                     <div class="pt-1">
                         <a href="{{ route('login') }}" class="inline-block text-[11px] font-mono text-blue-400 hover:text-blue-300 hover:underline">
-                            &gt; Akses Login Admin
+                            &gt; Masuk ke Akun Admin
                         </a>
                     </div>
                 </div>
@@ -83,7 +83,7 @@
 
         <!-- Bottom Legal & Architecture Metadata -->
         <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-[11px] font-mono text-slate-500">
-            <p>&copy; {{ date('Y') }} SMKN 1 CIOMAS — SchoolNotice Platform. Seluruh Hak Cipta Dilindungi.</p>
+            <p>&copy; {{ date('Y') }} SMKN 1 CIOMAS. Semua hak cipta dilindungi.</p>
         </div>
     </div>
 </footer>

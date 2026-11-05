@@ -9,7 +9,7 @@ use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Storage;
-use Illuminate\Support\Str;
+use Illuminate\Validation\Rule;
 use Illuminate\View\View;
 
 class AdminNewsController extends Controller
@@ -41,11 +41,21 @@ class AdminNewsController extends Controller
     public function store(Request $request): RedirectResponse
     {
         $validated = $request->validate([
-            'title' => ['required', 'string', 'max:255'],
+            'title' => ['required', 'string', 'max:255', 'unique:news,title'],
             'category_id' => ['required', 'exists:categories,id'],
             'content' => ['required', 'string'],
             'published_at' => ['required', 'date'],
             'image' => ['nullable', 'image', 'mimes:jpeg,png,jpg,webp,svg', 'max:3072'],
+        ], [
+            'title.required' => 'Judul berita wajib diisi.',
+            'title.max' => 'Judul berita maksimal 255 karakter.',
+            'title.unique' => 'Judul berita sudah digunakan, silakan gunakan judul lain.',
+            'category_id.required' => 'Kategori berita wajib dipilih.',
+            'content.required' => 'Isi berita wajib diisi.',
+            'published_at.required' => 'Tanggal publikasi berita wajib diisi.',
+            'image.image' => 'File harus berupa gambar.',
+            'image.mimes' => 'Format gambar harus jpeg, png, jpg, webp, atau svg.',
+            'image.max' => 'Ukuran gambar maksimal 3MB.',
         ]);
 
         if ($request->hasFile('image')) {
@@ -53,7 +63,7 @@ class AdminNewsController extends Controller
         }
 
         $validated['author_id'] = Auth::id() ?? 1;
-        $validated['slug'] = Str::slug($validated['title']);
+        $validated['slug'] = News::generateUniqueSlug($validated['title']);
 
         News::create($validated);
 
@@ -74,11 +84,21 @@ class AdminNewsController extends Controller
         $news = $beritum;
 
         $validated = $request->validate([
-            'title' => ['required', 'string', 'max:255'],
+            'title' => ['required', 'string', 'max:255', Rule::unique('news', 'title')->ignore($news->id)],
             'category_id' => ['required', 'exists:categories,id'],
             'content' => ['required', 'string'],
             'published_at' => ['required', 'date'],
             'image' => ['nullable', 'image', 'mimes:jpeg,png,jpg,webp,svg', 'max:3072'],
+        ], [
+            'title.required' => 'Judul berita wajib diisi.',
+            'title.max' => 'Judul berita maksimal 255 karakter.',
+            'title.unique' => 'Judul berita sudah digunakan, silakan gunakan judul lain.',
+            'category_id.required' => 'Kategori berita wajib dipilih.',
+            'content.required' => 'Isi berita wajib diisi.',
+            'published_at.required' => 'Tanggal publikasi berita wajib diisi.',
+            'image.image' => 'File harus berupa gambar.',
+            'image.mimes' => 'Format gambar harus jpeg, png, jpg, webp, atau svg.',
+            'image.max' => 'Ukuran gambar maksimal 3MB.',
         ]);
 
         if ($request->hasFile('image')) {
@@ -88,7 +108,10 @@ class AdminNewsController extends Controller
             $validated['image'] = $request->file('image')->store('news', 'public');
         }
 
-        $validated['slug'] = Str::slug($validated['title']);
+        // Pertahankan slug lama agar tautan yang sudah dibagikan tidak rusak ketika judul diubah
+        if (empty($news->slug)) {
+            $validated['slug'] = News::generateUniqueSlug($validated['title'], $news->id);
+        }
 
         $news->update($validated);
 

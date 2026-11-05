@@ -2,7 +2,7 @@
 
 @section('title', 'Tambah Pengumuman Baru')
 @section('page_title', 'Buat Pengumuman Baru')
-@section('page_subtitle', 'Terbitkan informasi atau edaran resmi baru untuk SMKN 1 CIOMAS')
+@section('page_subtitle', 'Buat pengumuman baru untuk ditampilkan di website sekolah')
 
 @section('content')
 <div class="space-y-6 max-w-4xl mx-auto font-sans">
@@ -20,7 +20,7 @@
 
     @if ($errors->any())
         <div class="p-4 rounded-xl bg-rose-50 border border-rose-200 text-rose-800 text-xs font-mono">
-            <div class="font-bold mb-1 uppercase tracking-wider">Harap periksa kesalahan input:</div>
+            <div class="font-bold mb-1 uppercase tracking-wider">Ada data yang perlu diperbaiki:</div>
             <ul class="list-disc list-inside space-y-0.5 text-rose-700 font-sans">
                 @foreach ($errors->all() as $error)
                     <li>{{ $error }}</li>
@@ -64,15 +64,15 @@
                         Status Publikasi <span class="text-rose-500">*</span>
                     </label>
                     <select name="status" id="status" required class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-lg text-xs font-sans focus:outline-none focus:ring-1 focus:ring-amber-500 focus:border-amber-500 focus:bg-white transition-all text-slate-700">
-                        <option value="published" {{ old('status', 'published') === 'published' ? 'selected' : '' }}>Published (Langsung Tayang)</option>
-                        <option value="draft" {{ old('status') === 'draft' ? 'selected' : '' }}>Draft (Simpan Sementara)</option>
-                        <option value="expired" {{ old('status') === 'expired' ? 'selected' : '' }}>Expired (Arsip)</option>
+                        <option value="published" {{ old('status', 'published') === 'published' ? 'selected' : '' }}>Tayang Langsung (Published)</option>
+                        <option value="draft" {{ old('status') === 'draft' ? 'selected' : '' }}>Simpan sebagai Draf (Draft)</option>
+                        <option value="expired" {{ old('status') === 'expired' ? 'selected' : '' }}>Arsip (Expired)</option>
                     </select>
                     @error('status') <p class="text-xs font-mono text-rose-500 mt-1">{{ $message }}</p> @enderror
                 </div>
             </div>
 
-            <!-- Jadwal Tayang & Expired -->
+            <!-- Jadwal Publikasi & Kedaluwarsa Otomatis -->
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
                     <label for="published_at" class="block text-xs font-mono font-bold uppercase tracking-wider text-slate-700 mb-1.5">
@@ -84,9 +84,10 @@
 
                 <div>
                     <label for="expired_at" class="block text-xs font-mono font-bold uppercase tracking-wider text-slate-700 mb-1.5">
-                        Tanggal Kedaluwarsa <span class="text-slate-400 lowercase font-normal">(opsional)</span>
+                        Batas Waktu / Tanggal Kedaluwarsa <span class="text-slate-400 lowercase font-normal">(opsional)</span>
                     </label>
                     <input type="date" name="expired_at" id="expired_at" value="{{ old('expired_at') }}" class="w-full px-3.5 py-2 bg-slate-50 border border-slate-200 rounded-lg text-xs font-sans focus:outline-none focus:ring-1 focus:ring-amber-500 focus:border-amber-500 focus:bg-white transition-all">
+                    <p class="text-[10px] font-mono text-slate-400 mt-1">Otomatis masuk ke arsip saat mencapai tanggal ini.</p>
                     @error('expired_at') <p class="text-xs font-mono text-rose-500 mt-1">{{ $message }}</p> @enderror
                 </div>
             </div>
@@ -103,7 +104,7 @@
                         </svg>
                         <div class="flex text-xs text-slate-600 justify-center">
                             <label for="image" class="relative cursor-pointer bg-white rounded-md px-3 py-1 font-mono font-semibold text-amber-600 hover:text-amber-500 focus-within:outline-none shadow-sm border border-slate-200">
-                                <span>Pilih Berkas Foto</span>
+                                <span>Pilih Foto / Gambar</span>
                                 <input id="image" name="image" type="file" accept="image/*" data-preview-target="announcement-preview-box" class="sr-only">
                             </label>
                         </div>
@@ -113,7 +114,7 @@
 
                 <!-- Preview Box -->
                 <div id="announcement-preview-box" class="hidden mt-4 p-3 rounded-xl bg-slate-50 border border-slate-200">
-                    <div class="text-xs font-mono font-semibold text-slate-500 mb-2">Pratinjau Gambar:</div>
+                    <div class="text-xs font-mono font-semibold text-slate-500 mb-2">Pratinjau Foto:</div>
                     <img src="" alt="Pratinjau" class="w-full max-h-64 object-cover rounded-lg border border-slate-200">
                 </div>
                 @error('image') <p class="text-xs font-mono text-rose-500 mt-1">{{ $message }}</p> @enderror
@@ -124,7 +125,7 @@
                 <label for="content" class="block text-xs font-mono font-bold uppercase tracking-wider text-slate-700 mb-1.5">
                     Isi Pengumuman Lengkap <span class="text-rose-500">*</span>
                 </label>
-                <textarea name="content" id="content" rows="10" required placeholder="Tuliskan teks pengumuman resmi di sini..." class="w-full px-3.5 py-3 bg-slate-50 border border-slate-200 rounded-lg text-xs font-sans focus:outline-none focus:ring-1 focus:ring-amber-500 focus:border-amber-500 focus:bg-white transition-all leading-relaxed">{{ old('content') }}</textarea>
+                <textarea name="content" id="content" rows="10" required placeholder="Tuliskan teks pengumuman di sini..." class="w-full px-3.5 py-3 bg-slate-50 border border-slate-200 rounded-lg text-xs font-sans focus:outline-none focus:ring-1 focus:ring-amber-500 focus:border-amber-500 focus:bg-white transition-all leading-relaxed">{{ old('content') }}</textarea>
                 @error('content') <p class="text-xs font-mono text-rose-500 mt-1">{{ $message }}</p> @enderror
             </div>
         </div>
@@ -132,10 +133,10 @@
         <!-- Action Buttons -->
         <div class="flex items-center justify-end gap-3">
             <a href="{{ route('admin.pengumuman.index') }}" class="px-4 py-2 rounded-lg border border-slate-300 text-xs font-mono font-semibold uppercase tracking-wider text-slate-600 hover:bg-slate-50 transition-colors">
-                Batalkan
+                Batal
             </a>
             <button type="submit" class="px-5 py-2 rounded-lg bg-amber-500 hover:bg-amber-400 text-tech-950 text-xs font-mono font-bold uppercase tracking-wider shadow-sm transition-all">
-                Simpan & Publikasikan
+                Simpan Pengumuman
             </button>
         </div>
     </form>
