@@ -15,5 +15,9 @@
     },
     "optionalDependencies": {
         "@laravel/multiplex": "^0.4.1"
+    },
+    "dependencies": {
+        "@neon/config": "^1.14.20",
+        "@neon/env": "^2.1.23"
     }
 }
